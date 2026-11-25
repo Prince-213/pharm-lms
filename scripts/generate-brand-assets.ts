@@ -110,8 +110,8 @@ async function main() {
   writeFileSync(join(seoDir, "favicon.ico"), ico);
   writeFileSync(join(root, "public/favicon.ico"), ico);
 
-  const homeOg = join(ogDir, "home-v4.jpg");
-  const defaultOg = join(ogDir, "default-v4.jpg");
+  const homeOg = join(ogDir, "home-v5.jpg");
+  const defaultOg = join(ogDir, "default-v5.jpg");
   await writeOgJpeg("home.png", homeOg);
   await writeOgJpeg("default.png", defaultOg);
   await writeOgJpeg("home.png", join(root, "app/opengraph-image.jpg"));

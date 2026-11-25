@@ -14,7 +14,7 @@ export function AboutCauseSection() {
         <AnimatedSection delay={0.08} className="max-w-xl space-y-5">
           <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
             Africa&apos;s digital health economy is growing rapidly, yet few
-            platforms offer pharmacists a structured entry point. PharmEdge is
+            platforms offer pharmacists a structured entry point. PHARMEDGE is
             Africa&apos;s first pharmacy-specific digital health education
             platform by PharmAnalytics.
           </p>

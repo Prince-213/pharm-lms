@@ -198,7 +198,7 @@ export function CourseSessionShell({
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
                 <PharmLogo wordmark={false} markClassName="h-6 w-6" />
               </div>
-              <span className="hidden sm:inline">PharmEdge</span>
+              <span className="hidden sm:inline">PHARMEDGE</span>
             </Link>
 
             <span

@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "Why not just use YouTube, Coursera or ALX?",
-    a: "Those are not built around pharmacy problems, African clinical contexts or a pharmacist career path. PharmEdge adds pharmacist tutors, 1:1 mentorship and a community of pharmacists making the same move.",
+    a: "Those are not built around pharmacy problems, African clinical contexts or a pharmacist career path. PHARMEDGE adds pharmacist tutors, 1:1 mentorship and a community of pharmacists making the same move.",
   },
 ];
 

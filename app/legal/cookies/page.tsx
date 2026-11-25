@@ -8,7 +8,7 @@ export default function LegalCookiesPage() {
           Cookie policy
         </h1>
         <p className="text-sm text-muted-foreground">
-          Last updated: October 2026. This page explains how PharmEdge uses
+          Last updated: October 2026. This page explains how PHARMEDGE uses
           cookies.
         </p>
         <section className="space-y-2 text-sm leading-relaxed">

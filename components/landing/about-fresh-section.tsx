@@ -45,7 +45,7 @@ export function AboutFreshSection() {
             <div className="border-l-2 border-[var(--emerald)] pl-5 mb-8">
               <p className="text-muted-foreground text-sm leading-relaxed lg:text-sm font-semibold">
                 Africa's digital health economy is growing rapidly, yet few platforms 
-                offer pharmacists a structured entry point. PharmEdge equips you to move 
+                offer pharmacists a structured entry point. PHARMEDGE equips you to move 
                 beyond dispensing and into the roles defining African healthcare.
               </p>
             </div>

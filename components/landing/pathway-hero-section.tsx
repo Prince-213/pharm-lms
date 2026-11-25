@@ -400,7 +400,7 @@ export function PathwayHeroSection() {
               className="flex items-center gap-2.5 font-mono text-[12px] tracking-[0.1em] text-white/80 uppercase"
             >
               <span className="inline-block size-2 bg-accent" />
-              PharmEdge · by PharmAnalytics · Africa
+              PHARMEDGE · by PharmAnalytics · Africa
             </motion.p>
 
             <motion.h1

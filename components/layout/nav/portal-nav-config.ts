@@ -136,7 +136,7 @@ export const studentPortalConfig: PortalNavConfig = {
 export const adminPortalConfig: PortalNavConfig = {
   portalTitle: "Admin",
   homeHref: "/admin/dashboard",
-  footerLabel: "PharmEdge Admin Console",
+  footerLabel: "PHARMEDGE Admin Console",
   maxContentWidth: "max-w-[1600px]",
   groups: [
     {

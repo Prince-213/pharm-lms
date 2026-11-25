@@ -163,11 +163,11 @@ export function VerifyCertificateSection() {
         >
           <LandingEyebrow>Verify</LandingEyebrow>
           <h1 className={landingDisplayTitleClass}>
-            Check a PharmEdge certificate.
+            Check a PHARMEDGE certificate.
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
             Enter the certificate ID. We confirm whether it was issued on
-            PharmEdge, and who it belongs to — no login required.
+            PHARMEDGE, and who it belongs to — no login required.
           </p>
 
           <form

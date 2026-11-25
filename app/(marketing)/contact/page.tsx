@@ -5,7 +5,7 @@ import { PathwayFinalCtaSection } from "@/components/landing/pathway-final-cta-s
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with PharmEdge. Send us a message or call the team. We're here to help with your pharmacy education journey.",
+    "Get in touch with PHARMEDGE. Send us a message or call the team. We're here to help with your pharmacy education journey.",
   alternates: { canonical: "/contact" },
 };
 

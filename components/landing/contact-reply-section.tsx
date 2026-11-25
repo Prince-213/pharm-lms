@@ -17,7 +17,7 @@ const replies = [
   },
   {
     title: "Where we work",
-    body: "Across Africa. PharmEdge is built for pharmacists on the continent, not a single campus office.",
+    body: "Across Africa. PHARMEDGE is built for pharmacists on the continent, not a single campus office.",
   },
   {
     title: "How quickly we reply",
@@ -33,7 +33,7 @@ export function ContactReplySection() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image
               src="/assets/marketing/contact-team.jpg"
-              alt="PharmEdge team in a working discussion"
+              alt="PHARMEDGE team in a working discussion"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"

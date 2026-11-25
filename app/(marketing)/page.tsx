@@ -14,7 +14,7 @@ import { loadLandingPopularCoursePages } from "@/lib/landing/load-landing-data";
 export const metadata: Metadata = {
   title: "Clinical Pharmacy Courses & Online Learning",
   description:
-    "Discover expert-led pharmacy courses on PharmEdge. Learn clinical skills and grow your career. Start learning today.",
+    "Discover expert-led pharmacy courses on PHARMEDGE. Learn clinical skills and grow your career. Start learning today.",
   alternates: { canonical: "/" },
 };
 

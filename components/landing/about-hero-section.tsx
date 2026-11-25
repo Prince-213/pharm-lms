@@ -41,7 +41,7 @@ export function AboutHeroSection() {
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-base md:text-lg">
             Africa&apos;s digital health economy is growing rapidly, yet few
-            platforms offer pharmacists a structured entry point. PharmEdge
+            platforms offer pharmacists a structured entry point. PHARMEDGE
             equips you to move beyond dispensing and into the roles defining
             African healthcare.
           </p>

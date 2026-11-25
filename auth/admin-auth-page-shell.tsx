@@ -6,7 +6,7 @@ export function AdminAuthPageShell({ children }: { children: React.ReactNode }) 
   return (
     <AuthLayoutShell
       quote="Secure admin access keeps course quality high and mentor applications reviewed — everything in one platform workspace."
-      author="PharmEdge Admin"
+      author="PHARMEDGE Admin"
       portalLabel={portalAuthCopy.admin.sidebarTitle}
       sidebarFooter={
         <Link

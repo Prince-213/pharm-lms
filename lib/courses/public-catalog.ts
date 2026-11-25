@@ -236,7 +236,7 @@ export async function mapCoursesToPopularCardViews(
         description:
           course.subtitle?.trim() ||
           stripHtml(course.description) ||
-          "Explore this published course on PharmEdge.",
+          "Explore this published course on PHARMEDGE.",
         rating,
         reviewCount,
         instructor: {

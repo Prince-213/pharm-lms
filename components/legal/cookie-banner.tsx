@@ -47,7 +47,7 @@ export function CookieBanner() {
       <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl space-y-1">
           <p id="cookie-banner-title" className="text-sm font-semibold">
-            Cookies on PharmEdge
+            Cookies on PHARMEDGE
           </p>
           <p className="text-sm text-muted-foreground">
             We use essential cookies to keep you signed in. Optional cookies

@@ -56,7 +56,7 @@ export function getJobAlertDigestTemplate(opts: {
   return `
     <div style="font-family:Georgia,serif;max-width:600px;margin:0 auto;color:#0f172a;background:#ffffff;">
       <div style="background:#000080;color:#ffffff;padding:20px 24px;">
-        <p style="margin:0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#00BFFF;">PharmEdge</p>
+        <p style="margin:0;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#00BFFF;">PHARMEDGE</p>
         <h1 style="margin:8px 0 0;font-size:22px;">${headline}</h1>
       </div>
       <div style="padding:24px;">

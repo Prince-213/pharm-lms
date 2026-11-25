@@ -79,7 +79,7 @@ export async function notifyAdminsJobAlertBatchComplete(
     admins.map((admin) =>
       sendEmail({
         to: admin.email,
-        subject: `PharmEdge job alerts: ${mode.toLowerCase()}`,
+        subject: `PHARMEDGE job alerts: ${mode.toLowerCase()}`,
         html: `<p>Hi ${admin.fullName.split(/\s+/)[0] || admin.fullName},</p>
 <p><strong>${mode}</strong> completed (run <code>${summary.runId}</code>).</p>
 <ul>

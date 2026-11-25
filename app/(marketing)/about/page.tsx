@@ -12,9 +12,9 @@ import { FAQSection } from "@/components/landing/faq-section";
 import { LeadingProfessionalsSection } from "@/components/landing/leading-professionals-section";
 
 export const metadata: Metadata = {
-  title: "About PharmEdge",
+  title: "About PHARMEDGE",
   description:
-    "Learn about PharmEdge — Africa's clinical pharmacy learning platform. Delivering exceptional online education for pharmacy students and professionals.",
+    "Learn about PHARMEDGE — Africa's clinical pharmacy learning platform. Delivering exceptional online education for pharmacy students and professionals.",
   alternates: { canonical: "/about" },
 };
 

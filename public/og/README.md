@@ -11,8 +11,8 @@ Public fallbacks:
 
 | File | Used for |
 |------|----------|
-| `default-v4.jpg` | Site-wide Open Graph / Twitter card fallback |
-| `home-v4.jpg` | Homepage — listed first in metadata |
+| `default-v5.jpg` | Site-wide Open Graph / Twitter card fallback |
+| `home-v5.jpg` | Homepage — listed first in metadata |
 
 Sources are AI-authored in `scripts/og-sources/`. Resize and publish:
 
@@ -20,4 +20,4 @@ Sources are AI-authored in `scripts/og-sources/`. Resize and publish:
 pnpm brand:assets
 ```
 
-Brand: navy `#000080` / `#00005c`, cyan accent `#00BFFF`, neutral `#FAFAFB`, wordmark **PharmEdge**, CTA chip “Start learning”.
+Brand: navy `#000080` / `#00005c`, cyan accent `#00BFFF`, neutral `#FAFAFB`, wordmark **PHARMEDGE**, CTA chip “Start learning”.

@@ -214,7 +214,7 @@ export function InstructorProfilePage({
     });
   }
   stats.push({
-    label: "On PharmEdge since",
+    label: "On PHARMEDGE since",
     value: String(memberYear),
   });
   if (stats.length < 3) {

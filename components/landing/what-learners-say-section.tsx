@@ -45,7 +45,7 @@ export function WhatLearnersSaySection() {
                   />
                 </span>
               </span>{" "}
-               Learner's are saying about PharmEdge
+               Learner's are saying about PHARMEDGE
             </h2>
           </div>
         </div>

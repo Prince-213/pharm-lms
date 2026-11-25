@@ -28,7 +28,7 @@ export function DashboardSiteHeader({
       <Link
         href={homeHref}
         className="mr-2 shrink-0"
-        aria-label="PharmEdge home"
+        aria-label="PHARMEDGE home"
       >
         <PharmLogo
           markClassName="h-7 w-7"

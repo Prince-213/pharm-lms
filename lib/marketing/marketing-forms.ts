@@ -57,7 +57,7 @@ export async function submitContactFormAction(
 
   const result = await sendEmail({
     to: inboxTo(),
-    subject: `[PharmEdge Contact] ${subject}`,
+    subject: `[PHARMEDGE Contact] ${subject}`,
     html,
   });
 
@@ -90,7 +90,7 @@ export async function subscribeNewsletterAction(
 
   const result = await sendEmail({
     to: inboxTo(),
-    subject: "[PharmEdge] Newsletter subscription",
+    subject: "[PHARMEDGE] Newsletter subscription",
     html: `<p>New newsletter subscriber: <strong>${escapeHtml(email)}</strong></p>`,
   });
 
@@ -101,7 +101,7 @@ export async function subscribeNewsletterAction(
   // Confirmation to the subscriber (best-effort)
   await sendEmail({
     to: email,
-    subject: "You're subscribed to PharmEdge updates",
+    subject: "You're subscribed to PHARMEDGE updates",
     html: `<p>Thanks for subscribing. We'll send course updates and learning tips to this address.</p>`,
   });
 

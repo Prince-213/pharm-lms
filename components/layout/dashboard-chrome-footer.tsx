@@ -18,7 +18,7 @@ export function DashboardChromeFooter() {
             linkClassName="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           />
           <p className="text-[11px] text-muted-foreground">
-            © {new Date().getFullYear()} PharmEdge
+            © {new Date().getFullYear()} PHARMEDGE
           </p>
         </div>
       </div>

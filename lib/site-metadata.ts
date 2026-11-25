@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-const SITE_NAME = "PharmEdge";
+const SITE_NAME = "PHARMEDGE";
 const SITE_TAGLINE = "From dispensing to decision-making";
 const SITE_DESCRIPTION =
-  "Expert-led courses for students, tutors, and mentors. Learn skills and grow your career on PharmEdge.";
+  "Expert-led courses for students, tutors, and mentors. Learn skills and grow your career on PHARMEDGE.";
 
 function resolveSiteUrl(): string {
   const fromEnv =
@@ -24,13 +24,13 @@ export const siteUrl = resolveSiteUrl();
 
 /**
  * Open Graph images — add files under `public/og/`:
- * - `default-v4.jpg` (1200×630) — site-wide fallback
- * - `home-v4.jpg` — homepage / marketing
+ * - `default-v5.jpg` (1200×630) — site-wide fallback
+ * - `home-v5.jpg` — homepage / marketing
  * Next.js also serves `app/opengraph-image.jpg` and `app/twitter-image.jpg`.
  */
 export const ogImagePaths = {
-  default: "/og/default-v4.jpg",
-  home: "/og/home-v4.jpg",
+  default: "/og/default-v5.jpg",
+  home: "/og/home-v5.jpg",
 } as const;
 
 export const siteConfig = {
