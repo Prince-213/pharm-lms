@@ -31,7 +31,7 @@ export function PharmLogo({
       >
         <Image
           src={BRAND_LOGO_SRC}
-          alt={wordmark ? "" : "PHARMEDGE"}
+          alt={wordmark ? "" : "PharmEdge"}
           width={40}
           height={40}
           className={cn("h-8 w-8 object-contain", markClassName)}
@@ -46,7 +46,7 @@ export function PharmLogo({
             wordmarkClassName,
           )}
         >
-          PHARMEDGE
+          PharmEdge
         </span>
       ) : null}
     </span>

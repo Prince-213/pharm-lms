@@ -137,7 +137,7 @@ export function AudienceLanding({ content }: { content: AudiencePageContent }) {
             <AnimatedSection className="max-w-2xl space-y-4">
               <LandingEyebrow>People</LandingEyebrow>
               <LandingHeading>
-                Pharmacists already teaching on PHARMEDGE.
+                Pharmacists already teaching on PharmEdge.
               </LandingHeading>
             </AnimatedSection>
 

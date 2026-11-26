@@ -39,7 +39,7 @@ export function FeaturedCoursesSection({
             <LandingHeading>Start with one course today.</LandingHeading>
             {!hasCourses ? (
               <p className="text-[15px] leading-relaxed text-muted-foreground">
-                Browse the catalogue for published PHARMEDGE courses.
+                Browse the catalogue for published PharmEdge courses.
               </p>
             ) : null}
           </div>

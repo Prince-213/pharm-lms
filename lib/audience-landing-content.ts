@@ -136,7 +136,7 @@ export const teachPageContent: AudiencePageContent = {
   valueTitleLine2: "Build and",
   valueHighlight: "Publish Courses",
   valueIntro:
-    "PHARMEDGE gives tutors a structured course builder, video uploads, curriculum tools, and a student audience ready to learn. Share your expertise and grow your teaching brand on one platform.",
+    "PharmEdge gives tutors a structured course builder, video uploads, curriculum tools, and a student audience ready to learn. Share your expertise and grow your teaching brand on one platform.",
   features: [
     {
       icon: "book",
@@ -163,7 +163,7 @@ export const teachPageContent: AudiencePageContent = {
     "Every course is reviewed before it goes live. Learners see your work only when it is ready.",
   causeHeadline: "We do this so pharmacists can teach pharmacists.",
   stepsEyebrow: "Playbook",
-  stepsTitle: "How it works on PHARMEDGE.",
+  stepsTitle: "How it works on PharmEdge.",
   steps: [
     {
       icon: "userPlus",
@@ -188,7 +188,7 @@ export const teachPageContent: AudiencePageContent = {
   ],
   checklistTitle: "What publishing includes",
   checklistLead:
-    "The same standards for every tutor who publishes on PHARMEDGE.",
+    "The same standards for every tutor who publishes on PharmEdge.",
   checklist: [
     {
       title: "Every course is reviewed before it goes live",
@@ -234,7 +234,7 @@ export const teachPageContent: AudiencePageContent = {
         "Yes. The builder is meant for evenings and weekends. Outline a module after a shift, record when you have a quiet hour, and submit when the course is ready for review.",
     },
     {
-      question: "What can I publish on PHARMEDGE?",
+      question: "What can I publish on PharmEdge?",
       answer:
         "Courses that help pharmacists move from dispensing into clinical, data, pharmacovigilance, and digital health work. Every course is reviewed against that bar before it is listed.",
     },
@@ -252,7 +252,7 @@ export const teachPageContent: AudiencePageContent = {
   peopleMode: "tutors",
   ctaHeadline: "Ready to start teaching?",
   ctaSubtext:
-    "Log in to your tutor dashboard to create courses, or sign up if you are new to PHARMEDGE.",
+    "Log in to your tutor dashboard to create courses, or sign up if you are new to PharmEdge.",
   ctaImage: "/assets/marketing/teach-cta.jpg",
   ctaImageAlt: "Educator standing at a chalkboard after a teaching session",
   stats: [
@@ -287,7 +287,7 @@ export const teachPageContent: AudiencePageContent = {
   rhythmEyebrow: "A week in the work",
   rhythmTitle: "Teaching fits around the job you already have.",
   rhythmLead:
-    "PHARMEDGE is not a second full-time role. It is a place to turn the explanations you already give into a course pharmacists can finish.",
+    "PharmEdge is not a second full-time role. It is a place to turn the explanations you already give into a course pharmacists can finish.",
   rhythmImage: "/assets/marketing/teach-rhythm.jpg",
   rhythmImageAlt: "Tutor preparing a lecture on a laptop at home",
   rhythmItems: [
@@ -309,8 +309,8 @@ export const teachPageContent: AudiencePageContent = {
     },
   ],
   quoteBand:
-    "Tutors on PHARMEDGE teach the course they wish they had when they left the dispensing bench.",
-  quoteBandBy: "PHARMEDGE · Teach",
+    "Tutors on PharmEdge teach the course they wish they had when they left the dispensing bench.",
+  quoteBandBy: "PharmEdge · Teach",
   quoteBandImage: "/assets/marketing/teach-quote.jpg",
   quoteBandImageAlt: "Teaching team agreeing the next module around a table",
   loginHref: "/tutor/login",
@@ -336,7 +336,7 @@ export const mentorPageContent: AudiencePageContent = {
   valueTitleLine2: "Make an",
   valueHighlight: "Impact",
   valueIntro:
-    "Mentors on PHARMEDGE help learners navigate exams, career transitions, and professional growth. Set your availability, manage sessions, and support pharmacists across Africa on your schedule.",
+    "Mentors on PharmEdge help learners navigate exams, career transitions, and professional growth. Set your availability, manage sessions, and support pharmacists across Africa on your schedule.",
   features: [
     {
       icon: "calendar",
@@ -363,7 +363,7 @@ export const mentorPageContent: AudiencePageContent = {
     "Mentors are reviewed before learners can book. Quality guidance pharmacists can trust.",
   causeHeadline: "We do this so the next pharmacist does not move alone.",
   stepsEyebrow: "Playbook",
-  stepsTitle: "How mentorship works on PHARMEDGE.",
+  stepsTitle: "How mentorship works on PharmEdge.",
   steps: [
     {
       icon: "userPlus",
@@ -450,7 +450,7 @@ export const mentorPageContent: AudiencePageContent = {
     {
       question: "Is mentoring a second job?",
       answer:
-        "No. Mark the evenings or weekend slots you can keep. Mentorship on PHARMEDGE is built to sit beside practice, not replace it.",
+        "No. Mark the evenings or weekend slots you can keep. Mentorship on PharmEdge is built to sit beside practice, not replace it.",
     },
   ],
   peopleMode: "mentor-photo",
@@ -487,7 +487,7 @@ export const mentorPageContent: AudiencePageContent = {
     {
       icon: "users",
       title: "Seniors guiding juniors",
-      body: "If you already review CVs and run mock interviews at work, PHARMEDGE is the same conversation on a calendar you control.",
+      body: "If you already review CVs and run mock interviews at work, PharmEdge is the same conversation on a calendar you control.",
     },
   ],
   whoImage: "/assets/marketing/mentor-who.jpg",
@@ -517,7 +517,7 @@ export const mentorPageContent: AudiencePageContent = {
     },
   ],
   quoteBand: "The session is short. The map it leaves behind is not.",
-  quoteBandBy: "PHARMEDGE · Mentor",
+  quoteBandBy: "PharmEdge · Mentor",
   quoteBandImage: "/assets/marketing/mentor-quote.jpg",
   quoteBandImageAlt: "Mentor listening through a working discussion",
   loginHref: "/mentor/login",

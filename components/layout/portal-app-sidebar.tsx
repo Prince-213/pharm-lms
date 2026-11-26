@@ -47,7 +47,7 @@ export function PortalAppSidebar({ config, ...props }: PortalAppSidebarProps) {
         <Link
           href={config.homeHref}
           className="hidden group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center"
-          aria-label="PHARMEDGE home"
+          aria-label="PharmEdge home"
         >
           <PharmLogo inverted wordmark={false} markClassName="h-7 w-7" />
         </Link>

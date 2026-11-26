@@ -10,7 +10,7 @@ import { loadLandingPopularCoursePages } from "@/lib/landing/load-landing-data";
 export const metadata: Metadata = {
   title: "Verify a certificate",
   description:
-    "Check a PHARMEDGE certificate. Enter the certificate ID to confirm it was issued on the platform.",
+    "Check a PharmEdge certificate. Enter the certificate ID to confirm it was issued on the platform.",
   alternates: { canonical: "/validate" },
 };
 

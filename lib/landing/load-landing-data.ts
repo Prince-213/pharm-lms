@@ -135,7 +135,7 @@ export async function loadLandingPopularCoursePages(
           description:
             course.subtitle?.trim() ||
             stripHtml(course.description) ||
-            "Explore this published course on PHARMEDGE.",
+            "Explore this published course on PharmEdge.",
           rating,
           reviewCount,
           instructor: {
@@ -217,8 +217,8 @@ async function loadLandingPeople(
           person.bio?.trim() ||
           person.mentorSpecialties?.trim() ||
           (role === UserRole.TUTOR
-            ? "Teaches clinical pharmacy courses on PHARMEDGE."
-            : "Offers 1-on-1 mentoring on PHARMEDGE.");
+            ? "Teaches clinical pharmacy courses on PharmEdge."
+            : "Offers 1-on-1 mentoring on PharmEdge.");
 
         return {
           id: person.id,

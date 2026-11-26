@@ -68,7 +68,7 @@ export const TITLE_KEEP_RE =
   /pharmac|vigilance|clinical data|informatic|digital health|healthcare data|pharmacy|pharmacist|medical affairs|drug safety|health data|clinical analyst|life science/i;
 
 export const USER_AGENT =
-  "PHARMEDGEJobAlerts/1.0 (+https://edge.pharmanalytics.org)";
+  "PharmEdgeJobAlerts/1.0 (+https://edge.pharmanalytics.org)";
 
 export const JOB_TTL_DAYS = 21;
 export const LISTING_CAP = 24;

@@ -99,7 +99,7 @@ export function ContactFormSection() {
             Get in touch with us
           </h1>
           <p className="mx-auto max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            Fill out the form below or write to the PHARMEDGE team at your
+            Fill out the form below or write to the PharmEdge team at your
             convenience. We read every message.
           </p>
         </AnimatedSection>
@@ -228,7 +228,7 @@ export function ContactFormSection() {
           <AnimatedSection delay={0.1} className="space-y-10 lg:pt-1">
             <div>
               <h2 className="font-display text-xl font-semibold tracking-tight">
-                With PHARMEDGE you can
+                With PharmEdge you can
               </h2>
               <ul className="mt-6 space-y-4">
                 {services.map((item) => (

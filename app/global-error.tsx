@@ -34,7 +34,7 @@ export default function GlobalError({
           Something went wrong
         </h1>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#4a4a5a]">
-          The page could not be loaded. Try again, or go back to the PHARMEDGE
+          The page could not be loaded. Try again, or go back to the PharmEdge
           home page.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

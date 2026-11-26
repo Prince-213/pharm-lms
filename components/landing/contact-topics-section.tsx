@@ -24,7 +24,7 @@ const topics = [
   },
   {
     icon: Presentation,
-    title: "Teaching on PHARMEDGE",
+    title: "Teaching on PharmEdge",
     body: "Tutor applications, the course builder, review, pricing, and payouts. The Teach page covers the playbook; we handle the rest.",
   },
   {
@@ -49,7 +49,7 @@ export function ContactTopicsSection() {
             We read every message. These are the usual ones.
           </LandingHeading>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            PHARMEDGE is run by PharmAnalytics. There is no ticket maze — the
+            PharmEdge is run by PharmAnalytics. There is no ticket maze — the
             same team that reviews courses reads contact mail.
           </p>
         </AnimatedSection>

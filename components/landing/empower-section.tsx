@@ -62,7 +62,7 @@ export function EmpowerSection() {
 
             <div className="mt-8 space-y-5 text-sm leading-[1.75] text-white/95 font-medium">
               <p>
-                PHARMEDGE is dedicated to equipping African pharmacists with the
+                PharmEdge is dedicated to equipping African pharmacists with the
                 data, technology, and health innovation skills needed to compete
                 for digital health roles.
               </p>

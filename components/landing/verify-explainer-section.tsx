@@ -18,7 +18,7 @@ const steps = [
   {
     index: "02",
     title: "We look it up",
-    body: "PHARMEDGE checks whether that ID was issued on the platform. There is no screenshot to interpret and no PDF to forward.",
+    body: "PharmEdge checks whether that ID was issued on the platform. There is no screenshot to interpret and no PDF to forward.",
   },
   {
     index: "03",
@@ -29,7 +29,7 @@ const steps = [
 
 const facts = [
   {
-    title: "Issued on PHARMEDGE",
+    title: "Issued on PharmEdge",
     body: "Only credentials created after a learner finishes a reviewed course appear here. We do not verify other schools.",
   },
   {
@@ -54,7 +54,7 @@ export function VerifyExplainerSection() {
             <LandingEyebrow>How it works</LandingEyebrow>
             <LandingHeading>Three steps. A yes or a no.</LandingHeading>
             <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground md:text-base">
-              PHARMEDGE certificates are public so a recruiter does not have to
+              PharmEdge certificates are public so a recruiter does not have to
               take a PDF on trust. The check is the same whether you are hiring
               or confirming your own credential.
             </p>

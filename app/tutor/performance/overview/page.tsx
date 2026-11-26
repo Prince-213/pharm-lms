@@ -151,7 +151,7 @@ export default async function PerformanceOverviewPage() {
     <div className="space-y-6 md:space-y-8 lg:space-y-10">
       <PerformanceToolbar
         title="Performance Overview"
-        subtitle="Insights across your PHARMEDGE courses."
+        subtitle="Insights across your PharmEdge courses."
         dateRangeLabel="Last 6 months"
       />
 

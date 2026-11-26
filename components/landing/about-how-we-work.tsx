@@ -29,7 +29,7 @@ const steps = [
   {
     index: "04",
     title: "A public credential",
-    body: "Finish a course and the certificate has a page. Employers check it on PHARMEDGE — they do not have to take a screenshot on trust.",
+    body: "Finish a course and the certificate has a page. Employers check it on PharmEdge — they do not have to take a screenshot on trust.",
   },
 ];
 
@@ -56,7 +56,7 @@ export function AboutHowWeWork() {
               Review first. Then the work goes live.
             </LandingHeading>
             <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground md:text-base">
-              PHARMEDGE is slower than an open marketplace on purpose. Quality
+              PharmEdge is slower than an open marketplace on purpose. Quality
               for pharmacists beats a long list of unchecked courses.
             </p>
           </div>

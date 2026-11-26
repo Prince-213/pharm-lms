@@ -4,7 +4,7 @@ export const verifyFaqs: AudienceFaq[] = [
   {
     question: "Where do I find the certificate ID?",
     answer:
-      "It is printed on the certificate issued when a learner finishes a PHARMEDGE course. If you are the holder, it is also in your student dashboard.",
+      "It is printed on the certificate issued when a learner finishes a PharmEdge course. If you are the holder, it is also in your student dashboard.",
   },
   {
     question: "What if nothing matches?",
@@ -14,7 +14,7 @@ export const verifyFaqs: AudienceFaq[] = [
   {
     question: "Can I verify a certificate from another school?",
     answer:
-      "No. This page only confirms credentials issued on PHARMEDGE after a reviewed course.",
+      "No. This page only confirms credentials issued on PharmEdge after a reviewed course.",
   },
   {
     question: "Do I need an account to check a certificate?",

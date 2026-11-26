@@ -61,7 +61,7 @@ export function CourseCertificateDocument({
               className="h-8 w-8 object-contain sm:h-12 sm:w-12"
             />
             <p className="text-lg font-bold tracking-tight text-[#1A1A2E] sm:text-3xl">
-              PHARMEDGE
+              PharmEdge
             </p>
           </div>
           <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#6b7280] sm:mt-1 sm:text-xs sm:tracking-[0.2em]">

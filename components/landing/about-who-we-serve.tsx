@@ -29,14 +29,14 @@ const audiences = [
     title: "Tutors",
     body: "Practitioners who can turn clinic experience into a course. The builder, the review, and the catalogue sit in one place.",
     href: "/teach",
-    label: "Teach on PHARMEDGE",
+    label: "Teach on PharmEdge",
   },
   {
     icon: Handshake,
     title: "Mentors",
     body: "Pharmacists who already made the move. One-to-one sessions for portfolio, CV, interviews, and exams — on a calendar you keep.",
     href: "/become-a-mentor",
-    label: "Mentor on PHARMEDGE",
+    label: "Mentor on PharmEdge",
   },
 ];
 
@@ -50,7 +50,7 @@ export function AboutWhoWeServe() {
             One platform for the people who learn, teach, and guide.
           </LandingHeading>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            PHARMEDGE is not a generic course marketplace. It is a pharmacy
+            PharmEdge is not a generic course marketplace. It is a pharmacy
             pathway with three doors — and the same review standard behind each
             of them.
           </p>

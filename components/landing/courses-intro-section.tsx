@@ -20,7 +20,7 @@ const notes = [
   },
   {
     title: "A credential you can check",
-    body: "Finish a course and the certificate has a public page. Employers verify it on PHARMEDGE instead of trusting a file.",
+    body: "Finish a course and the certificate has a public page. Employers verify it on PharmEdge instead of trusting a file.",
   },
 ];
 
@@ -34,7 +34,7 @@ export function CoursesIntroSection() {
             Courses that exist, and have been checked.
           </LandingHeading>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            PHARMEDGE does not pad this page with placeholders. Filter what is
+            PharmEdge does not pad this page with placeholders. Filter what is
             live, or browse the pathway if you are choosing where to start.
           </p>
         </AnimatedSection>

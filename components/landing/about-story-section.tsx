@@ -30,14 +30,14 @@ export function AboutStorySection() {
     <section className="bg-muted py-20 md:py-24 lg:py-28">
       <LandingContainer className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
         <AnimatedSection className="space-y-7">
-          <LandingEyebrow>How PHARMEDGE is built</LandingEyebrow>
+          <LandingEyebrow>How PharmEdge is built</LandingEyebrow>
           <LandingHeading>
             Africa&apos;s digital health economy is growing. Pharmacists needed
             a door in.
           </LandingHeading>
           <div className="space-y-4 text-[15px] leading-relaxed text-muted-foreground md:text-base">
             <p>
-              PHARMEDGE is Africa&apos;s first pharmacy-specific digital health
+              PharmEdge is Africa&apos;s first pharmacy-specific digital health
               education platform, built by PharmAnalytics. Few programmes give
               pharmacists a structured way into data, pharmacovigilance, and
               informatics without leaving the job they already have.

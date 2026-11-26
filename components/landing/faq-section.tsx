@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 
 const faqs = [
   {
-    question: "What is PHARMEDGE and how does it work?",
+    question: "What is PharmEdge and how does it work?",
     answer:
-      "PHARMEDGE is Africa's first pharmacy-specific digital health education platform by PharmAnalytics. It offers structured courses, expert-led tutorials, and personalized learning paths built around real African clinical contexts — helping pharmacists move from dispensing to decision-making.",
+      "PharmEdge is Africa's first pharmacy-specific digital health education platform by PharmAnalytics. It offers structured courses, expert-led tutorials, and personalized learning paths built around real African clinical contexts — helping pharmacists move from dispensing to decision-making.",
   },
   {
     question: "How can I communicate with my instructor?",
@@ -27,7 +27,7 @@ const faqs = [
   {
     question: "Are there interactive features for students?",
     answer:
-      "Yes. PHARMEDGE includes interactive quizzes, hands-on assignments, AI-powered quiz assistance, discussion forums, and live mentorship sessions to keep learning clinically grounded.",
+      "Yes. PharmEdge includes interactive quizzes, hands-on assignments, AI-powered quiz assistance, discussion forums, and live mentorship sessions to keep learning clinically grounded.",
   },
   {
     question: "How can I pay for courses?",
@@ -35,7 +35,7 @@ const faqs = [
       "We accept credit and debit cards, bank transfers, and mobile money. All transactions are secure and processed through our payment partner.",
   },
   {
-    question: "Who teaches on PHARMEDGE?",
+    question: "Who teaches on PharmEdge?",
     answer:
       "Instructors who already made the move into data, pharmacovigilance, or digital health. Tutors apply, get reviewed, and publish only after the course is checked.",
   },
@@ -50,9 +50,9 @@ const faqs = [
       "Every credential has a public page. Enter the certificate ID on Verify — a recruiter can confirm holder, course, and issue date without a login.",
   },
   {
-    question: "Who built PHARMEDGE?",
+    question: "Who built PharmEdge?",
     answer:
-      "PHARMEDGE is built by PharmAnalytics as Africa's first pharmacy-specific digital health education platform. Contact the team if you are an employer, university, or partnership.",
+      "PharmEdge is built by PharmAnalytics as Africa's first pharmacy-specific digital health education platform. Contact the team if you are an employer, university, or partnership.",
   },
 ];
 

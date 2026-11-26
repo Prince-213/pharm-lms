@@ -1,6 +1,6 @@
-# PHARMEDGE — EC2 Deployment Guide
+# PharmEdge — EC2 Deployment Guide
 
-**Audience:** Developer deploying PHARMEDGE on AWS EC2  
+**Audience:** Developer deploying PharmEdge on AWS EC2  
 **Strategy:** Clone from your personal repo; push updates to **both** your repo and the company repo  
 **Live domain:** `https://edge.pharmanalytics.org`  
 **Last updated:** September 2026
@@ -223,7 +223,7 @@ R2_BUCKET_NAME=pharm-lms-files
 R2_CORS_ORIGINS=http://YOUR_IP,http://localhost:3000
 
 RESEND_API_KEY=...
-EMAIL_FROM=PHARMEDGE <noreply@yourdomain.com>
+EMAIL_FROM=PharmEdge <noreply@yourdomain.com>
 PAYSTACK_SECRET_KEY=...
 NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY=...
 AUTH_GOOGLE_ID=...
@@ -490,7 +490,7 @@ Use `https://edge.pharmanalytics.org` as the public origin (no trailing slash).
 | **Apple Sign in** | Redirect: `https://edge.pharmanalytics.org/api/auth/callback/apple` |
 | **R2 CORS** | Allow `GET`, `PUT`, `HEAD` from `https://edge.pharmanalytics.org` |
 | **Paystack** | Webhook: `https://edge.pharmanalytics.org/api/paystack/webhook` |
-| **Resend** | Verified domain for `EMAIL_FROM` (update the from-name to `PHARMEDGE <...>`) |
+| **Resend** | Verified domain for `EMAIL_FROM` (update the from-name to `PharmEdge <...>`) |
 
 ---
 
@@ -585,4 +585,4 @@ Occasional `Failed to find Server Action "x"` from bots/scanners can still appea
 
 ---
 
-*PHARMEDGE — EC2 deployment guide*
+*PharmEdge — EC2 deployment guide*
