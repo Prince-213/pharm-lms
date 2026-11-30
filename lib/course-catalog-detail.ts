@@ -151,8 +151,11 @@ export async function loadCourseCatalogDetail(
     totalSeconds = 30 * 60;
   }
 
-  const thumb = await resolveMediaUrl(course.thumbnailUrl);
-  const promoVideoHref = await resolveMediaUrl(course.promoVideoUrl);
+  const [thumb, promoVideoHref, mentorAvatarUrl] = await Promise.all([
+    resolveMediaUrl(course.thumbnailUrl),
+    resolveMediaUrl(course.promoVideoUrl),
+    resolveMediaUrl(course.mentor.avatarUrl),
+  ]);
   const bullets = CATEGORY_CHIPS.slice(0, 4);
   const rawResources = course.sections.flatMap(
     (s) => parseSectionDescription(s.description).resources,
@@ -173,7 +176,10 @@ export async function loadCourseCatalogDetail(
   const displayPriceCurrency = display.priceCurrency;
 
   return {
-    course,
+    course: {
+      ...course,
+      mentor: { ...course.mentor, avatarUrl: mentorAvatarUrl },
+    },
     displayPriceMinorUnits,
     displayPriceCurrency,
     courseId,

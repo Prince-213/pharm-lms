@@ -14,7 +14,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/validate" },
 };
 
-export default async function ValidatePage() {
+export default async function ValidatePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ id?: string; certificate?: string; c?: string }>;
+}) {
+  const params = await searchParams;
+  const initialId = (
+    params.id ??
+    params.certificate ??
+    params.c ??
+    ""
+  ).trim();
+
   const session = await safeAuth();
   const studentId =
     session?.user?.role === "STUDENT" ? session.user.id : undefined;
@@ -44,7 +56,7 @@ export default async function ValidatePage() {
 
   return (
     <main className="flex min-h-screen w-full flex-col">
-      <VerifyCertificateSection />
+      <VerifyCertificateSection initialId={initialId} />
       <VerifyExplainerSection />
       <AudienceFaqSection
         title="Questions employers ask before they trust a file."

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PharmLogo } from "@/components/brand/pharm-logo";
-import { MarketingThemeToggle } from "@/components/landing/marketing-theme-toggle";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { MOTION_EASE } from "@/components/landing/motion-primitives";
 import { Button } from "@/components/ui/button";
 import { getHeaderAuthCtas } from "@/lib/audience-landing-content";
@@ -111,7 +111,7 @@ const LandingHeader = () => {
 
         <div className="flex shrink-0 items-center gap-2">
           <span aria-hidden className="hidden h-5 w-px bg-white/20 lg:block" />
-          <MarketingThemeToggle />
+          <ThemeToggle variant="chrome" />
           <span className="hidden items-center gap-3 lg:flex">
             <Button
               asChild

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { UserMenu } from "@/auth/user-menu";
 import { PharmLogo } from "@/components/brand/pharm-logo";
 import { HeaderNotificationBell } from "@/components/notifications/header-notification-bell";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
@@ -45,7 +46,8 @@ export function DashboardSiteHeader({
           </p>
         ) : null}
       </div>
-      <div className="flex items-center gap-2 sm:gap-4">
+      <div className="flex items-center gap-1.5 sm:gap-3">
+        <ThemeToggle />
         <HeaderNotificationBell bellButtonClassName="rounded-full p-2 text-muted-foreground hover:bg-muted" />
         <UserMenu />
       </div>

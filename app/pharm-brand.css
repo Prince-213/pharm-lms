@@ -58,6 +58,8 @@
   --live: var(--destructive);
   --success: #000080;
   --success-soft: #e8e8f4;
+  /* Deep brand navy for marketing slabs (kept separate from interactive --primary in dark). */
+  --brand-deep: #000080;
 
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-title-active: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
@@ -71,16 +73,23 @@
 }
 
 /*
- * Marketing + auth dark tokens.
- * Never use html.dark — Tailwind `dark:` would flip dashboards.
- * Do not remap --primary to cyan: it is used as navy fills (tiles, bands, header fallback).
+ * Dark tokens — driven by data-marketing-theme / prefers-color-scheme
+ * (not html.dark — avoids accidental Tailwind dark: flips).
+ *
+ * Marketing ([data-marketing]): Data-forward dark (DarkData.dc.html).
+ * Dashboards / auth (no [data-marketing]): elevated surfaces + lightened
+ * interactive primary so CTAs/progress stay readable.
  *
  * 1. OS dark unless the visitor forced light.
- * 2. Forced dark via data-marketing-theme.
+ * 2. Forced dark via data-marketing-theme="dark".
  */
 @media (prefers-color-scheme: dark) {
-  html:not([data-marketing-theme="light"]):has([data-marketing]),
-  html:not([data-marketing-theme="light"]):has(.auth-saas) {
+  /*
+   * Marketing dark — Data-forward palette (DarkData.dc.html):
+   * bg #06060F · surface #0B0B1C · fg #F4F4FF · mid #B8B8D0 · soft #8F8FA8
+   * navy #000080 / #00005C · cyan CTA/link #00BFFF
+   */
+  html:not([data-marketing-theme="light"]):has([data-marketing]) {
     color-scheme: dark;
 
     --background: #06060f;
@@ -95,12 +104,13 @@
     --primary-foreground: #f4f4ff;
     --primary-strong: #00005c;
     --primary-soft: rgb(0 191 255 / 0.14);
-    --primary-soft-text: #7dd9ff;
+    --primary-soft-text: #00bfff;
+    --brand-deep: #000080;
 
     --secondary: #00bfff;
     --secondary-foreground: #00005c;
 
-    --muted: #12122a;
+    --muted: #0b0b1c;
     --muted-foreground: #b8b8d0;
     --muted-soft: #8f8fa8;
 
@@ -110,8 +120,8 @@
     --accent-deep: #7dd9ff;
 
     --destructive: #f87171;
-    --border: rgb(255 255 255 / 0.1);
-    --input: rgb(255 255 255 / 0.16);
+    --border: rgb(255 255 255 / 0.12);
+    --input: rgb(255 255 255 / 0.2);
     --ring: #00bfff;
 
     --sidebar: #06060f;
@@ -128,7 +138,7 @@
     --header: var(--sidebar);
     --header-accent: var(--accent);
     --header-fg: var(--sidebar-foreground);
-    --header-fg-muted: rgb(244 244 255 / 0.72);
+    --header-fg-muted: #b8b8d0;
     --ink-deep: #f4f4ff;
     --ink-mid: #b8b8d0;
     --emerald: var(--primary);
@@ -136,11 +146,76 @@
     --success: #00bfff;
     --success-soft: rgb(0 191 255 / 0.14);
 
-    --border-subtle: rgb(255 255 255 / 0.08);
+    --border-subtle: rgb(255 255 255 / 0.1);
     --shadow-1: 0px 1px 2px 0px rgb(0 0 0 / 0.45);
     --shadow-2: 0px 2px 8px 0px rgb(0 0 0 / 0.4);
-    --shadow-3: 0px 8px 24px rgb(0 0 0 / 0.45), 0px 18px 40px rgb(0 0 0 / 0.35);
+    --shadow-3: 0 24px 60px rgb(0 0 60 / 0.5);
     --shadow-card: 0px 1px 2px 0px rgb(0 0 0 / 0.45);
+  }
+
+  /* Dashboard / auth elevated dark (no marketing tree). */
+  html:not([data-marketing-theme="light"]):not(:has([data-marketing])) {
+    color-scheme: dark;
+
+    --background: #17171f;
+    --foreground: #eeeef6;
+
+    --card: #222230;
+    --card-foreground: #eeeef6;
+    --popover: #2c2c3c;
+    --popover-foreground: #eeeef6;
+
+    --primary: #6b8cff;
+    --primary-foreground: #0b1020;
+    --primary-strong: #8ba4ff;
+    --primary-soft: rgb(107 140 255 / 0.18);
+    --primary-soft-text: #a8bbff;
+    --brand-deep: #000080;
+
+    --secondary: #00bfff;
+    --secondary-foreground: #00005c;
+
+    --muted: #2c2c3c;
+    --muted-foreground: #c6c6d8;
+    --muted-soft: #b0b0c4;
+
+    --accent: #00bfff;
+    --accent-foreground: #00005c;
+    --accent-soft: rgb(0 191 255 / 0.16);
+    --accent-deep: #7dd9ff;
+
+    --destructive: #f87171;
+    --border: rgb(255 255 255 / 0.14);
+    --input: rgb(255 255 255 / 0.2);
+    --ring: #00bfff;
+
+    --sidebar: #12121a;
+    --sidebar-foreground: #eeeef6;
+    --sidebar-primary: #00bfff;
+    --sidebar-primary-foreground: #00005c;
+    --sidebar-accent: rgb(255 255 255 / 0.1);
+    --sidebar-accent-foreground: #eeeef6;
+    --sidebar-border: rgb(255 255 255 / 0.12);
+    --sidebar-ring: #00bfff;
+
+    --surface: #222230;
+    --surface-muted: #2c2c3c;
+    --header: var(--sidebar);
+    --header-accent: var(--accent);
+    --header-fg: var(--sidebar-foreground);
+    --header-fg-muted: rgb(238 238 246 / 0.78);
+    --ink-deep: #eeeef6;
+    --ink-mid: #c6c6d8;
+    --emerald: var(--primary);
+    --live: var(--destructive);
+    --success: #00bfff;
+    --success-soft: rgb(0 191 255 / 0.16);
+
+    --border-subtle: rgb(255 255 255 / 0.1);
+    --shadow-1: 0px 1px 2px 0px rgb(0 0 0 / 0.35);
+    --shadow-2: 0px 2px 8px 0px rgb(0 0 0 / 0.32);
+    --shadow-3: 0px 8px 24px rgb(0 0 0 / 0.38), 0px 18px 40px rgb(0 0 0 / 0.28);
+    --shadow-card: 0px 1px 2px 0px rgb(0 0 0 / 0.35);
   }
 
   html:not([data-marketing-theme="light"]):has(.auth-saas) .auth-saas {
@@ -157,8 +232,8 @@
   }
 }
 
-html[data-marketing-theme="dark"]:has([data-marketing]),
-html[data-marketing-theme="dark"]:has(.auth-saas) {
+/* Forced dark — Data-forward marketing palette when [data-marketing] is present. */
+html[data-marketing-theme="dark"]:has([data-marketing]) {
   color-scheme: dark;
 
   --background: #06060f;
@@ -173,12 +248,13 @@ html[data-marketing-theme="dark"]:has(.auth-saas) {
   --primary-foreground: #f4f4ff;
   --primary-strong: #00005c;
   --primary-soft: rgb(0 191 255 / 0.14);
-  --primary-soft-text: #7dd9ff;
+  --primary-soft-text: #00bfff;
+  --brand-deep: #000080;
 
   --secondary: #00bfff;
   --secondary-foreground: #00005c;
 
-  --muted: #12122a;
+  --muted: #0b0b1c;
   --muted-foreground: #b8b8d0;
   --muted-soft: #8f8fa8;
 
@@ -188,8 +264,8 @@ html[data-marketing-theme="dark"]:has(.auth-saas) {
   --accent-deep: #7dd9ff;
 
   --destructive: #f87171;
-  --border: rgb(255 255 255 / 0.1);
-  --input: rgb(255 255 255 / 0.16);
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.2);
   --ring: #00bfff;
 
   --sidebar: #06060f;
@@ -206,7 +282,7 @@ html[data-marketing-theme="dark"]:has(.auth-saas) {
   --header: var(--sidebar);
   --header-accent: var(--accent);
   --header-fg: var(--sidebar-foreground);
-  --header-fg-muted: rgb(244 244 255 / 0.72);
+  --header-fg-muted: #b8b8d0;
   --ink-deep: #f4f4ff;
   --ink-mid: #b8b8d0;
   --emerald: var(--primary);
@@ -214,11 +290,76 @@ html[data-marketing-theme="dark"]:has(.auth-saas) {
   --success: #00bfff;
   --success-soft: rgb(0 191 255 / 0.14);
 
-  --border-subtle: rgb(255 255 255 / 0.08);
+  --border-subtle: rgb(255 255 255 / 0.1);
   --shadow-1: 0px 1px 2px 0px rgb(0 0 0 / 0.45);
   --shadow-2: 0px 2px 8px 0px rgb(0 0 0 / 0.4);
-  --shadow-3: 0px 8px 24px rgb(0 0 0 / 0.45), 0px 18px 40px rgb(0 0 0 / 0.35);
+  --shadow-3: 0 24px 60px rgb(0 0 60 / 0.5);
   --shadow-card: 0px 1px 2px 0px rgb(0 0 0 / 0.45);
+}
+
+/* Forced dark — dashboard / auth elevated when no marketing tree. */
+html[data-marketing-theme="dark"]:not(:has([data-marketing])) {
+  color-scheme: dark;
+
+  --background: #17171f;
+  --foreground: #eeeef6;
+
+  --card: #222230;
+  --card-foreground: #eeeef6;
+  --popover: #2c2c3c;
+  --popover-foreground: #eeeef6;
+
+  --primary: #6b8cff;
+  --primary-foreground: #0b1020;
+  --primary-strong: #8ba4ff;
+  --primary-soft: rgb(107 140 255 / 0.18);
+  --primary-soft-text: #a8bbff;
+  --brand-deep: #000080;
+
+  --secondary: #00bfff;
+  --secondary-foreground: #00005c;
+
+  --muted: #2c2c3c;
+  --muted-foreground: #c6c6d8;
+  --muted-soft: #b0b0c4;
+
+  --accent: #00bfff;
+  --accent-foreground: #00005c;
+  --accent-soft: rgb(0 191 255 / 0.16);
+  --accent-deep: #7dd9ff;
+
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.14);
+  --input: rgb(255 255 255 / 0.2);
+  --ring: #00bfff;
+
+  --sidebar: #12121a;
+  --sidebar-foreground: #eeeef6;
+  --sidebar-primary: #00bfff;
+  --sidebar-primary-foreground: #00005c;
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-accent-foreground: #eeeef6;
+  --sidebar-border: rgb(255 255 255 / 0.12);
+  --sidebar-ring: #00bfff;
+
+  --surface: #222230;
+  --surface-muted: #2c2c3c;
+  --header: var(--sidebar);
+  --header-accent: var(--accent);
+  --header-fg: var(--sidebar-foreground);
+  --header-fg-muted: rgb(238 238 246 / 0.78);
+  --ink-deep: #eeeef6;
+  --ink-mid: #c6c6d8;
+  --emerald: var(--primary);
+  --live: var(--destructive);
+  --success: #00bfff;
+  --success-soft: rgb(0 191 255 / 0.16);
+
+  --border-subtle: rgb(255 255 255 / 0.1);
+  --shadow-1: 0px 1px 2px 0px rgb(0 0 0 / 0.35);
+  --shadow-2: 0px 2px 8px 0px rgb(0 0 0 / 0.32);
+  --shadow-3: 0px 8px 24px rgb(0 0 0 / 0.38), 0px 18px 40px rgb(0 0 0 / 0.28);
+  --shadow-card: 0px 1px 2px 0px rgb(0 0 0 / 0.35);
 }
 
 html[data-marketing-theme="dark"]:has(.auth-saas) .auth-saas {

@@ -69,7 +69,7 @@ function SortPill({
         "shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition",
         active
           ? "border-[var(--emerald)] bg-[var(--emerald)] text-white"
-          : "border-slate-200 bg-white text-slate-600 active:bg-slate-50",
+          : "border-border bg-card text-muted-foreground active:bg-muted",
       ].join(" ")}
     >
       {label}
@@ -209,7 +209,7 @@ export function CatalogFiltersMobile(props: CatalogFiltersProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full min-h-[48px] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-[var(--ink-deep)] shadow-sm"
+        className="flex w-full min-h-[48px] items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground shadow-sm"
         aria-expanded={open}
       >
         <span className="flex items-center gap-2">

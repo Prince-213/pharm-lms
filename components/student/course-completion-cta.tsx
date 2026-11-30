@@ -2,10 +2,25 @@
 
 import { Award, CheckCircle2, PartyPopper, Trophy, X } from "lucide-react";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type CSSProperties } from "react";
 import { completeCourseAction } from "@/app/student/course/[courseId]/actions";
 import { ArticleHtml } from "@/components/ui/article-html";
 import { cn } from "@/lib/utils";
+
+/** Light paper + dark ink for congrats HTML inside a dark dashboard shell. */
+const congratsPaperVars = {
+  colorScheme: "light",
+  ["--foreground"]: "#0a0a14",
+  ["--muted-foreground"]: "#4a4a5a",
+  ["--muted-soft"]: "#5f5f73",
+  ["--primary"]: "#000080",
+  ["--tw-prose-body"]: "#0a0a14",
+  ["--tw-prose-headings"]: "#0a0a14",
+  ["--tw-prose-bold"]: "#0a0a14",
+  ["--tw-prose-links"]: "#000080",
+  ["--tw-prose-quotes"]: "#4a4a5a",
+  ["--tw-prose-captions"]: "#5f5f73",
+} as CSSProperties;
 
 interface CourseCompletionCtaProps {
   courseId: string;
@@ -56,7 +71,7 @@ export function CourseCompletionCta({
     <>
       {showCelebration && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[var(--foreground)]/55 p-3 backdrop-blur-[2px] sm:p-4"
+          className="fixed inset-0 z-[90] flex items-center justify-center overflow-hidden bg-[var(--foreground)]/55 p-3 backdrop-blur-[2px] sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="course-celebration-title"
@@ -70,7 +85,7 @@ export function CourseCompletionCta({
             <button
               type="button"
               onClick={() => setShowCelebration(false)}
-              className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-muted-foreground transition hover:bg-[#fafafa] hover:text-[var(--foreground)] sm:right-4 sm:top-4"
+              className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-muted-foreground transition hover:bg-muted hover:text-foreground sm:right-4 sm:top-4"
               aria-label="Close celebration"
             >
               <X className="h-5 w-5" strokeWidth={2} />
@@ -102,11 +117,15 @@ export function CourseCompletionCta({
                     />
                   </div>
                 ) : congratsKind === "ARTICLE" && congratulatoryArticle ? (
-                  <div className="rounded-xl border border-[var(--border)] bg-[#fafafa] p-4 sm:p-6">
+                  /* Light paper island: keep ink dark even when the dashboard is in dark mode. */
+                  <div
+                    className="congrats-paper rounded-xl border border-[#d1d7dc] bg-[#fafafa] p-4 text-[#0a0a14] sm:p-6"
+                    style={congratsPaperVars}
+                  >
                     <ArticleHtml
                       html={congratulatoryArticle}
                       size="sm"
-                      className="sm:prose-base"
+                      className="sm:prose-base text-[#0a0a14]"
                     />
                   </div>
                 ) : (
@@ -127,7 +146,7 @@ export function CourseCompletionCta({
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href={certificateHref}
-                  className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] border border-[var(--primary)] bg-white px-6 text-sm font-semibold text-[var(--primary)] shadow-sm transition hover:bg-[var(--primary-soft)]"
+                  className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] border border-primary bg-background px-6 text-sm font-semibold text-primary shadow-sm transition hover:bg-primary-soft"
                 >
                   <Award className="h-4 w-4" aria-hidden />
                   View & print certificate
@@ -144,7 +163,7 @@ export function CourseCompletionCta({
                       });
                     });
                   }}
-                  className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--primary)] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--primary-strong)]"
+                  className="inline-flex h-11 items-center gap-2 rounded-[var(--radius-md)] bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:bg-[var(--primary-strong)]"
                 >
                   <PartyPopper className="h-4 w-4" aria-hidden />
                   Celebrate again

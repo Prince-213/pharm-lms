@@ -448,9 +448,10 @@ h6 {
 }
 
 /*
- * Marketing + auth dark usage patches on top of pharm-brand tokens.
- * Keep navy slabs (`bg-primary` on sections); cyan is for links, highlights, and solid CTAs.
- * Never gated on html.dark — dashboards stay light.
+ * Dark usage patches on top of pharm-brand tokens.
+ * Marketing: Data-forward dark (navy slabs + cyan #00BFFF links/CTAs).
+ * Dashboards: interactive primary tokens (already set); solid button hover.
+ * Certificate print sheets stay light paper.
  */
 @media (prefers-color-scheme: dark) {
   html:not([data-marketing-theme="light"]):has([data-marketing]) header.bg-sidebar {
@@ -458,38 +459,76 @@ h6 {
     backdrop-filter: blur(10px);
   }
 
-  html:not([data-marketing-theme="light"]):has([data-marketing]) .text-primary,
-  html:not([data-marketing-theme="light"]):has(.auth-saas) .text-primary {
-    color: #7eb6ff;
+  /* Marketing: navy --primary fails as text — cyan matches DarkData links. */
+  html:not([data-marketing-theme="light"]):has([data-marketing]) .text-primary {
+    color: #00bfff;
   }
 
-  html:not([data-marketing-theme="light"]):has([data-marketing]) .bg-primary-soft,
-  html:not([data-marketing-theme="light"]):has(.auth-saas) .bg-primary-soft {
+  html:not([data-marketing-theme="light"]):has([data-marketing]) .text-primary:hover {
+    color: #ffffff;
+  }
+
+  html:not([data-marketing-theme="light"]):has([data-marketing]) .bg-primary-soft {
     background-color: rgb(0 191 255 / 0.14);
   }
 
-  html:not([data-marketing-theme="light"]):has([data-marketing]) :is(
+  html:not([data-marketing-theme="light"]):has([data-marketing]) ::placeholder {
+    color: #8f8fa8;
+  }
+
+  /* Dashboard: follow elevated interactive primary. */
+  html:not([data-marketing-theme="light"]):not(:has([data-marketing])) .text-primary {
+    color: var(--primary);
+  }
+
+  html:not([data-marketing-theme="light"]):not(:has([data-marketing])) .bg-primary-soft {
+    background-color: var(--primary-soft);
+  }
+
+  html:not([data-marketing-theme="light"]) :is(
     .bg-white,
     .bg-\[\#f0f0f0\],
     .bg-\[\#F8F9FA\],
-    .bg-\[\#F5F5F4\]
+    .bg-\[\#F5F5F4\],
+    .bg-\[\#f7f9fa\],
+    .bg-\[\#eceff1\]
   ) {
     background-color: var(--card);
   }
 
-  html:not([data-marketing-theme="light"]):has([data-marketing]) :is(
+  html:not([data-marketing-theme="light"]) .certificate-sheet {
+    background-color: #fafafb !important;
+    color: #0a0a14;
+  }
+
+  /* Congrats article paper inside dark dashboards */
+  html:not([data-marketing-theme="light"]) .congrats-paper {
+    background-color: #fafafa !important;
+    color: #0a0a14;
+    --foreground: #0a0a14;
+    --muted-foreground: #4a4a5a;
+    --primary: #000080;
+  }
+
+  html:not([data-marketing-theme="light"]) :is(
     .border-slate-100,
     .border-slate-200,
-    .border-slate-300
+    .border-slate-300,
+    .border-\[\#d1d7dc\],
+    .divide-\[\#d1d7dc\]
   ) {
     border-color: var(--border);
   }
 
-  html:not([data-marketing-theme="light"]):has([data-marketing]) :is(.text-\[\#111111\], .text-\[\#5A536C\]) {
+  html:not([data-marketing-theme="light"]) :is(
+    .text-\[\#111111\],
+    .text-\[\#5A536C\],
+    .text-\[\#6a6f73\]
+  ) {
     color: var(--muted-foreground);
   }
 
-  /* Paper controls sitting on navy bands stay white with dark type. */
+  /* Paper controls on navy marketing bands stay white with dark type. */
   html:not([data-marketing-theme="light"]):has([data-marketing]) :is(header, .bg-\[var\(--primary\)\], .text-white)
     .bg-white {
     background-color: #ffffff;
@@ -515,6 +554,11 @@ h6 {
     color: #00005c;
   }
 
+  html:not([data-marketing-theme="light"]):not(:has([data-marketing]))
+    [data-slot="button"][data-variant="default"]:hover {
+    background-color: var(--primary-strong);
+  }
+
   html:not([data-marketing-theme="light"]):has(.auth-saas) [data-slot="input-group"] {
     background-color: var(--surface);
     border-color: var(--border);
@@ -526,34 +570,69 @@ html[data-marketing-theme="dark"]:has([data-marketing]) header.bg-sidebar {
   backdrop-filter: blur(10px);
 }
 
-html[data-marketing-theme="dark"]:has([data-marketing]) .text-primary,
-html[data-marketing-theme="dark"]:has(.auth-saas) .text-primary {
-  color: #7eb6ff;
+html[data-marketing-theme="dark"]:has([data-marketing]) .text-primary {
+  color: #00bfff;
 }
 
-html[data-marketing-theme="dark"]:has([data-marketing]) .bg-primary-soft,
-html[data-marketing-theme="dark"]:has(.auth-saas) .bg-primary-soft {
+html[data-marketing-theme="dark"]:has([data-marketing]) .text-primary:hover {
+  color: #ffffff;
+}
+
+html[data-marketing-theme="dark"]:has([data-marketing]) .bg-primary-soft {
   background-color: rgb(0 191 255 / 0.14);
 }
 
-html[data-marketing-theme="dark"]:has([data-marketing]) :is(
+html[data-marketing-theme="dark"]:has([data-marketing]) ::placeholder {
+  color: #8f8fa8;
+}
+
+html[data-marketing-theme="dark"]:not(:has([data-marketing])) .text-primary {
+  color: var(--primary);
+}
+
+html[data-marketing-theme="dark"]:not(:has([data-marketing])) .bg-primary-soft {
+  background-color: var(--primary-soft);
+}
+
+html[data-marketing-theme="dark"] :is(
   .bg-white,
   .bg-\[\#f0f0f0\],
   .bg-\[\#F8F9FA\],
-  .bg-\[\#F5F5F4\]
+  .bg-\[\#F5F5F4\],
+  .bg-\[\#f7f9fa\],
+  .bg-\[\#eceff1\]
 ) {
   background-color: var(--card);
 }
 
-html[data-marketing-theme="dark"]:has([data-marketing]) :is(
+html[data-marketing-theme="dark"] .certificate-sheet {
+  background-color: #fafafb !important;
+  color: #0a0a14;
+}
+
+html[data-marketing-theme="dark"] .congrats-paper {
+  background-color: #fafafa !important;
+  color: #0a0a14;
+  --foreground: #0a0a14;
+  --muted-foreground: #4a4a5a;
+  --primary: #000080;
+}
+
+html[data-marketing-theme="dark"] :is(
   .border-slate-100,
   .border-slate-200,
-  .border-slate-300
+  .border-slate-300,
+  .border-\[\#d1d7dc\],
+  .divide-\[\#d1d7dc\]
 ) {
   border-color: var(--border);
 }
 
-html[data-marketing-theme="dark"]:has([data-marketing]) :is(.text-\[\#111111\], .text-\[\#5A536C\]) {
+html[data-marketing-theme="dark"] :is(
+  .text-\[\#111111\],
+  .text-\[\#5A536C\],
+  .text-\[\#6a6f73\]
+) {
   color: var(--muted-foreground);
 }
 
@@ -582,14 +661,18 @@ html[data-marketing-theme="dark"]:has([data-marketing]) :is(a, button).bg-primar
   color: #00005c;
 }
 
+html[data-marketing-theme="dark"]:not(:has([data-marketing]))
+  [data-slot="button"][data-variant="default"]:hover {
+  background-color: var(--primary-strong);
+}
+
 html[data-marketing-theme="dark"]:has(.auth-saas) [data-slot="input-group"] {
   background-color: var(--surface);
   border-color: var(--border);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.marketing-theme-ready:has([data-marketing]) [data-marketing],
-  html.marketing-theme-ready:has(.auth-saas) .auth-saas {
+  html.marketing-theme-ready {
     transition:
       color 240ms ease,
       background-color 240ms ease,

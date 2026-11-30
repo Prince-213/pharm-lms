@@ -7,6 +7,7 @@ import { getCertificatePayloadForStudent } from "@/lib/certificates/get-certific
 import { issueCertificateForEnrollment } from "@/lib/certificates/issue-certificate";
 import { db } from "@/lib/db";
 import { studentMayAccessCourseContent } from "@/lib/payments/student-course-access";
+import { siteUrl } from "@/lib/site-metadata";
 
 export default async function CourseCertificatePage({
   params,
@@ -57,7 +58,7 @@ export default async function CourseCertificatePage({
         className="max-sm:pointer-events-none max-sm:fixed max-sm:left-[-10000px] max-sm:top-0 max-sm:z-[-1] max-sm:w-[1056px] sm:relative sm:left-auto sm:top-auto sm:z-auto sm:w-auto"
         aria-hidden="true"
       >
-        <CourseCertificateDocument data={data} />
+        <CourseCertificateDocument data={data} verifyBaseUrl={siteUrl} />
       </div>
 
       {/* Mobile-only confirmation card */}

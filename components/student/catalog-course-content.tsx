@@ -75,7 +75,7 @@ export function CatalogCourseContent({
   if (sections.length === 0) {
     return (
       <section className="space-y-3">
-        <h2 className="text-[1.375rem] font-bold tracking-tight text-[var(--foreground)]">
+        <h2 className="text-[1.375rem] font-bold tracking-tight text-foreground">
           Course content
         </h2>
         <p className="text-sm text-muted-foreground">No sections yet.</p>
@@ -87,7 +87,7 @@ export function CatalogCourseContent({
     <section className="space-y-0">
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-[1.375rem] font-bold leading-snug tracking-tight text-[var(--foreground)]">
+          <h2 className="text-[1.375rem] font-bold leading-snug tracking-tight text-foreground">
             Course content
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -97,13 +97,13 @@ export function CatalogCourseContent({
         <button
           type="button"
           onClick={expandCollapseAll}
-          className="shrink-0 text-left text-sm font-bold text-[var(--primary)] underline decoration-[var(--primary)] underline-offset-2 hover:text-[var(--primary-strong)] sm:text-right"
+          className="shrink-0 text-left text-sm font-bold text-primary underline decoration-primary underline-offset-2 hover:text-[var(--primary-strong)] sm:text-right"
         >
           {allOpen ? "Collapse all sections" : "Expand all sections"}
         </button>
       </div>
 
-      <div className="border border-[#d1d7dc] bg-[var(--surface)]">
+      <div className="border border-border bg-card">
         {sections.map((section) => {
           const sectionAssignments = assignments.filter((a) =>
             a.description?.includes(`Section:${section.id}`),
@@ -117,21 +117,21 @@ export function CatalogCourseContent({
           return (
             <div
               key={section.id}
-              className="border-b border-[#d1d7dc] last:border-b-0"
+              className="border-b border-border last:border-b-0"
             >
               <button
                 type="button"
                 onClick={() => toggleSection(section.id)}
-                className="flex w-full items-start gap-3 bg-[#f7f9fa] px-4 py-4 text-left transition-colors hover:bg-[#eceff1] sm:items-center"
+                className="flex w-full items-start gap-3 bg-muted px-4 py-4 text-left transition-colors hover:bg-muted/80 sm:items-center"
               >
                 <ChevronDown
                   className={cn(
-                    "mt-0.5 h-4 w-4 shrink-0 text-[var(--foreground)] transition-transform sm:mt-0",
+                    "mt-0.5 h-4 w-4 shrink-0 text-foreground transition-transform sm:mt-0",
                     isOpen ? "rotate-180" : "",
                   )}
                   aria-hidden
                 />
-                <span className="min-w-0 flex-1 font-bold text-[var(--foreground)]">
+                <span className="min-w-0 flex-1 font-bold text-foreground">
                   {section.title}
                 </span>
                 <span className="shrink-0 text-right text-xs font-normal text-muted-foreground sm:text-sm">
@@ -139,16 +139,16 @@ export function CatalogCourseContent({
                 </span>
               </button>
               {isOpen ? (
-                <ul className="divide-y divide-[#d1d7dc] bg-[var(--surface)]">
+                <ul className="divide-y divide-border bg-card">
                   {section.lessons.map((lesson) => (
                     <li
                       key={lesson.id}
-                      className="flex items-center justify-between gap-4 px-6 py-3 pl-10 text-sm hover:bg-[#f7f9fa]"
+                      className="flex items-center justify-between gap-4 px-6 py-3 pl-10 text-sm hover:bg-muted"
                     >
-                      <span className="flex min-w-0 items-center gap-3 text-[var(--foreground)]">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#d1d7dc] bg-[var(--surface)]">
+                      <span className="flex min-w-0 items-center gap-3 text-foreground">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-border bg-card">
                           <Play
-                            className="h-2.5 w-2.5 text-[var(--foreground)]"
+                            className="h-2.5 w-2.5 text-foreground"
                             fill="currentColor"
                             aria-hidden
                           />
@@ -165,9 +165,9 @@ export function CatalogCourseContent({
                   {section.quizzes.map((quiz) => (
                     <li
                       key={quiz.id}
-                      className="flex items-center justify-between gap-4 px-6 py-3 pl-10 text-sm hover:bg-[#f7f9fa]"
+                      className="flex items-center justify-between gap-4 px-6 py-3 pl-10 text-sm hover:bg-muted"
                     >
-                      <span className="flex min-w-0 items-center gap-3 text-[var(--foreground)]">
+                      <span className="flex min-w-0 items-center gap-3 text-foreground">
                         <HelpCircle
                           className="h-4 w-4 shrink-0 text-muted-foreground"
                           aria-hidden
@@ -182,9 +182,9 @@ export function CatalogCourseContent({
                   {sectionAssignments.map((assignment) => (
                     <li
                       key={assignment.id}
-                      className="flex items-center justify-between gap-4 px-6 py-3 pl-10 text-sm hover:bg-[#f7f9fa]"
+                      className="flex items-center justify-between gap-4 px-6 py-3 pl-10 text-sm hover:bg-muted"
                     >
-                      <span className="flex min-w-0 items-center gap-3 text-[var(--foreground)]">
+                      <span className="flex min-w-0 items-center gap-3 text-foreground">
                         <ClipboardList
                           className="h-4 w-4 shrink-0 text-muted-foreground"
                           aria-hidden

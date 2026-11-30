@@ -58,13 +58,13 @@ export function PublicCourseCard({
     <Link
       href={`/courses/${course.id}`}
       className={[
-        "group flex h-full flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm transition active:scale-[0.99] sm:hover:-translate-y-0.5 sm:hover:border-[var(--emerald)]/30 sm:hover:shadow-md",
+        "group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition active:scale-[0.99] sm:hover:-translate-y-0.5 sm:hover:border-[var(--emerald)]/30 sm:hover:shadow-md",
         layout === "scroll"
           ? "w-[min(85vw,280px)] shrink-0 snap-start sm:w-auto"
           : "w-full",
       ].join(" ")}
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 sm:aspect-[4/3]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted sm:aspect-[4/3]">
         {thumb ? (
           <img
             src={thumb}

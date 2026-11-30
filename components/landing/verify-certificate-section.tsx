@@ -124,14 +124,18 @@ function VerifyHeroSlides() {
   );
 }
 
-export function VerifyCertificateSection() {
-  const [certId, setCertId] = useState("");
+export function VerifyCertificateSection({
+  initialId = "",
+}: {
+  initialId?: string;
+}) {
+  const [certId, setCertId] = useState(initialId);
   const [result, setResult] = useState<Result | null>(null);
   const [pending, startTransition] = useTransition();
+  const [autoChecked, setAutoChecked] = useState(false);
 
-  const handleVerify = (e: React.FormEvent) => {
-    e.preventDefault();
-    const id = certId.trim();
+  const runVerify = (rawId: string) => {
+    const id = rawId.trim();
     if (!id || pending) return;
 
     startTransition(async () => {
@@ -148,6 +152,33 @@ export function VerifyCertificateSection() {
         setResult({ status: "invalid" });
       }
     });
+  };
+
+  useEffect(() => {
+    if (autoChecked) return;
+    const id = initialId.trim();
+    setAutoChecked(true);
+    if (!id) return;
+    setCertId(id);
+    startTransition(async () => {
+      const certificate = await verifyCertificate(id);
+      if (certificate) {
+        setResult({
+          status: "valid",
+          holderName: certificate.holderName,
+          courseTitle: certificate.courseTitle,
+          issuedAt: formatIssueDate(certificate.issuedAt),
+          certificateNumber: certificate.certificateNumber,
+        });
+      } else {
+        setResult({ status: "invalid" });
+      }
+    });
+  }, [initialId, autoChecked]);
+
+  const handleVerify = (e: React.FormEvent) => {
+    e.preventDefault();
+    runVerify(certId);
   };
 
   return (
@@ -236,7 +267,7 @@ export function VerifyCertificateSection() {
             <dl className="max-w-xl divide-y divide-border border border-border bg-card">
               <ResultRow
                 label="Status"
-                value="Valid"
+                value="Verified — authentic PharmEdge certificate"
                 icon={
                   <ShieldCheck className="size-4 text-primary" weight="bold" />
                 }

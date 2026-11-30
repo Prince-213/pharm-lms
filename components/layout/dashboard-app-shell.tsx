@@ -56,7 +56,7 @@ export function DashboardAppShell({
         />
         <main
           className={cn(
-            "flex flex-1 flex-col gap-4 overflow-y-auto bg-[#f7f9fa] p-4 sm:p-6 lg:p-8",
+            "flex flex-1 flex-col gap-4 overflow-y-auto bg-muted p-4 sm:p-6 lg:p-8",
           )}
         >
           <div

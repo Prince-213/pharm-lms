@@ -111,7 +111,7 @@ export function VerifyCertificateDialog({
             aria-labelledby="verify-certificate-title"
             aria-describedby="verify-certificate-desc"
             className={cn(
-              "relative w-full max-w-[400px] rounded-xl border border-slate-200/80 bg-white p-6 shadow-xl",
+              "relative w-full max-w-[400px] rounded-xl border border-border bg-card p-6 shadow-xl",
               "animate-in fade-in-0 zoom-in-95 duration-200",
             )}
           >
@@ -158,7 +158,7 @@ export function VerifyCertificateDialog({
                   autoComplete="off"
                   disabled={pending}
                   className={cn(
-                    "h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-[var(--ink-deep)] outline-none transition-shadow",
+                    "h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground outline-none transition-shadow",
                     "placeholder:text-slate-400",
                     "focus-visible:border-[var(--emerald)] focus-visible:ring-2 focus-visible:ring-[var(--emerald)]/25",
                     "disabled:cursor-not-allowed disabled:opacity-60",

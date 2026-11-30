@@ -72,7 +72,7 @@ function FilterCard({
 }) {
   return (
     <div
-      className={cn("rounded-md border bg-white px-4 py-3", udemyBorderClass)}
+      className={cn("rounded-md border border-border bg-card px-4 py-3", udemyBorderClass)}
     >
       <h3 className="text-sm font-bold text-foreground">{title}</h3>
       <div className="mt-2">{children}</div>

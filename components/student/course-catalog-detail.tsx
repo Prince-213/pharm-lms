@@ -23,6 +23,7 @@ import { CatalogPurchaseRail } from "@/components/student/catalog-purchase-rail"
 import { EnrollCourseButton } from "@/components/student/enroll-course-button";
 import { WishlistHeartButton } from "@/components/student/wishlist-heart-button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/user/user-avatar";
 import {
   Card,
   CardContent,
@@ -272,20 +273,12 @@ export function CourseCatalogDetail({
           </div>
 
           <div className="mt-8 flex items-center gap-3">
-            <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-white/30 bg-white/10">
-              {course.mentor.avatarUrl ? (
-                // biome-ignore lint/performance/noImgElement: Mentor avatars may be OAuth/CDN URLs.
-                <img
-                  src={course.mentor.avatarUrl}
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-sm font-bold text-white">
-                  {course.mentor.fullName[0]}
-                </div>
-              )}
-            </div>
+            <UserAvatar
+              src={course.mentor.avatarUrl}
+              name={course.mentor.fullName}
+              className="h-11 w-11 rounded-full border-2 border-white/30 bg-card/10"
+              fallbackClassName="text-sm font-bold text-white"
+            />
             <div className="min-w-0 text-sm">
               <span className="text-[var(--header-fg-muted)]">Created by </span>
               <span className="font-bold text-[#c0c4fc] underline decoration-[#c0c4fc] underline-offset-2">
@@ -305,19 +298,19 @@ export function CourseCatalogDetail({
               <SectionHeading title="What you'll learn" />
               <div
                 className={cn(
-                  "border bg-white",
+                  "border bg-card",
                   udemyBorderClass,
                   "shadow-[0_2px_4px_rgba(0,0,0,0.05)]",
                 )}
               >
-                <div className="grid divide-y divide-[#d1d7dc] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
                   {bullets.map((b) => (
                     <div
                       key={b}
                       className="flex gap-3 px-5 py-4 text-sm leading-snug sm:px-6 sm:py-5"
                     >
                       <Check
-                        className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#6a6f73]"
+                        className="mt-0.5 h-[18px] w-[18px] shrink-0 text-muted-foreground"
                         strokeWidth={2}
                         aria-hidden
                       />
@@ -341,7 +334,7 @@ export function CourseCatalogDetail({
               <SectionHeading title="Description" />
               <div
                 className={cn(
-                  "border bg-white px-5 py-6 sm:px-8 sm:py-8",
+                  "border bg-card px-5 py-6 sm:px-8 sm:py-8",
                   udemyBorderClass,
                   "shadow-[0_2px_4px_rgba(0,0,0,0.05)]",
                 )}
@@ -364,7 +357,7 @@ export function CourseCatalogDetail({
               />
               <div
                 className={cn(
-                  "border bg-white",
+                  "border bg-card",
                   udemyBorderClass,
                   "shadow-[0_2px_4px_rgba(0,0,0,0.05)]",
                 )}
@@ -372,7 +365,7 @@ export function CourseCatalogDetail({
                 {reviews.length === 0 ? (
                   <div className="flex flex-col items-center gap-3 px-6 py-14 text-center sm:py-16">
                     <div
-                      className="flex h-14 w-14 items-center justify-center rounded-full border border-[#d1d7dc] bg-[#f7f9fa] text-muted-foreground"
+                      className="flex h-14 w-14 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground"
                       aria-hidden
                     >
                       <MessageSquareQuote
@@ -389,7 +382,7 @@ export function CourseCatalogDetail({
                     </p>
                   </div>
                 ) : (
-                  <ul className="divide-y divide-[#d1d7dc]">
+                  <ul className="divide-y divide-border">
                     {reviews.map((r) => (
                       <li key={r.id} className="px-5 py-5 sm:px-6 sm:py-5">
                         <div className="flex gap-4">
@@ -446,12 +439,12 @@ export function CourseCatalogDetail({
                     <div
                       key={`${res.id}-${i}`}
                       className={cn(
-                        "flex items-center gap-3 border bg-white p-4",
+                        "flex items-center gap-3 border bg-card p-4",
                         udemyBorderClass,
                         "shadow-[0_2px_4px_rgba(0,0,0,0.05)] transition-shadow hover:shadow-[0_2px_8px_rgba(0,0,0,0.08)]",
                       )}
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] text-[var(--primary)]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-border bg-muted text-[var(--primary)]">
                         {res.type === "FILE" ? (
                           <FileText className="h-5 w-5" />
                         ) : (
@@ -472,7 +465,7 @@ export function CourseCatalogDetail({
                             <a
                               href={res.href}
                               download={resourceDownloadFilename(res)}
-                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#d1d7dc] bg-white text-muted-foreground transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
                               aria-label={`Download ${res.title}`}
                             >
                               <Download className="h-4 w-4" />
@@ -482,7 +475,7 @@ export function CourseCatalogDetail({
                               href={res.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#d1d7dc] bg-white text-muted-foreground transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border bg-card text-muted-foreground transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
                               aria-label={`Open link: ${res.title}`}
                             >
                               <ExternalLink className="h-4 w-4" />
@@ -490,7 +483,7 @@ export function CourseCatalogDetail({
                           )
                         ) : (
                           <span
-                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] text-muted-foreground/50"
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border bg-muted text-muted-foreground/50"
                             title="File link could not be resolved"
                           >
                             <Download className="h-4 w-4" />
@@ -498,7 +491,7 @@ export function CourseCatalogDetail({
                         )
                       ) : (
                         <div
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] text-muted-foreground/40"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border bg-muted text-muted-foreground/40"
                           title="Enroll to access"
                         >
                           <Lock className="h-4 w-4" />
@@ -512,7 +505,7 @@ export function CourseCatalogDetail({
 
             <div
               className={cn(
-                "border bg-white px-5 py-6 sm:px-8 sm:py-8",
+                "border bg-card px-5 py-6 sm:px-8 sm:py-8",
                 udemyBorderClass,
                 "shadow-[0_2px_4px_rgba(0,0,0,0.05)]",
               )}
@@ -524,20 +517,12 @@ export function CourseCatalogDetail({
                 Your course mentor on this program.
               </p>
               <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start">
-                <div className="h-28 w-28 shrink-0 overflow-hidden rounded-sm border border-[#d1d7dc] bg-[#f7f9fa]">
-                  {course.mentor.avatarUrl ? (
-                    // biome-ignore lint/performance/noImgElement: Mentor avatars may be OAuth/CDN URLs.
-                    <img
-                      src={course.mentor.avatarUrl}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-muted-foreground">
-                      {course.mentor.fullName[0]}
-                    </div>
-                  )}
-                </div>
+                <UserAvatar
+                  src={course.mentor.avatarUrl}
+                  name={course.mentor.fullName}
+                  className="h-28 w-28 rounded-sm border border-border bg-muted"
+                  fallbackClassName="text-2xl font-bold text-muted-foreground"
+                />
                 <div className="min-w-0 flex-1">
                   <h3 className="text-xl font-bold text-[var(--foreground)]">
                     {course.mentor.fullName}
@@ -546,11 +531,11 @@ export function CourseCatalogDetail({
                     Mentor
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-muted px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
                       <ShieldCheck className="h-3.5 w-3.5 text-[var(--primary)]" />
                       Verified
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-muted px-2.5 py-1 text-xs font-bold text-[var(--foreground)]">
                       <BarChart className="h-3.5 w-3.5 text-[var(--primary)]" />
                       Expert mentor
                     </span>
@@ -569,7 +554,7 @@ export function CourseCatalogDetail({
             <CatalogPurchaseRail>
               <Card
                 className={cn(
-                  "overflow-hidden rounded-sm bg-white",
+                  "overflow-hidden rounded-sm bg-card",
                   udemyBorderClass,
                   udemyCardShadow,
                 )}
@@ -578,7 +563,7 @@ export function CourseCatalogDetail({
                   thumb={thumb}
                   promoVideoHref={promoVideoHref}
                 />
-                <CardHeader className="space-y-1 border-b border-[#d1d7dc] px-5 pb-4 pt-5 sm:px-6">
+                <CardHeader className="space-y-1 border-b border-border px-5 pb-4 pt-5 sm:px-6">
                   <p className="text-[2rem] font-bold tabular-nums leading-none tracking-tight text-[var(--foreground)]">
                     {formatMinorUnitsToCurrency(
                       displayPriceMinorUnits ?? course.priceMinorUnits,
@@ -655,13 +640,13 @@ export function CourseCatalogDetail({
                           </Link>
                           <Link
                             href={`/student/signup?callbackUrl=${encodeURIComponent(guestAuth.callbackUrl)}`}
-                            className="flex h-11 w-full items-center justify-center rounded-sm border-2 border-[var(--foreground)] bg-transparent text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-[#f7f9fa]"
+                            className="flex h-11 w-full items-center justify-center rounded-sm border-2 border-[var(--foreground)] bg-transparent text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-muted"
                           >
                             Create free account
                           </Link>
                         </div>
                       ) : canAct && !isStudent ? (
-                        <div className="rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] p-4 text-center">
+                        <div className="rounded-sm border border-border bg-muted p-4 text-center">
                           <p className="text-sm font-bold text-[var(--foreground)]">
                             Sign in to enroll
                           </p>
@@ -673,26 +658,26 @@ export function CourseCatalogDetail({
                           </Link>
                         </div>
                       ) : (
-                        <div className="rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] p-4 text-center text-sm font-semibold text-muted-foreground">
+                        <div className="rounded-sm border border-border bg-muted p-4 text-center text-sm font-semibold text-muted-foreground">
                           Preview mode — enroll and wishlist are disabled.
                         </div>
                       )}
                       {canAct || isGuest ? (
                         <Link
                           href={isGuest ? "/courses" : "/student/browse"}
-                          className="flex h-11 w-full items-center justify-center rounded-sm border-2 border-[var(--foreground)] bg-transparent text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-[#f7f9fa]"
+                          className="flex h-11 w-full items-center justify-center rounded-sm border-2 border-[var(--foreground)] bg-transparent text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-muted"
                         >
                           Browse more courses
                         </Link>
                       ) : (
-                        <span className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-sm border-2 border-[#d1d7dc] bg-[#f7f9fa] text-sm font-bold text-muted-foreground">
+                        <span className="flex h-11 w-full cursor-not-allowed items-center justify-center rounded-sm border-2 border-border bg-muted text-sm font-bold text-muted-foreground">
                           Browse more courses
                         </span>
                       )}
                     </>
                   ) : (
                     <>
-                      <div className="rounded-sm border border-[#d1d7dc] bg-[#f7f9fa] p-4 text-sm text-muted-foreground">
+                      <div className="rounded-sm border border-border bg-muted p-4 text-sm text-muted-foreground">
                         <p className="font-bold text-[var(--foreground)]">
                           Student preview
                         </p>
@@ -703,14 +688,14 @@ export function CourseCatalogDetail({
                       </div>
                       <Link
                         href={`/tutor/courses/${courseId}/manage`}
-                        className="flex h-11 w-full items-center justify-center rounded-sm border-2 border-[var(--foreground)] bg-transparent text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-[#f7f9fa]"
+                        className="flex h-11 w-full items-center justify-center rounded-sm border-2 border-[var(--foreground)] bg-transparent text-sm font-bold text-[var(--foreground)] transition-colors hover:bg-muted"
                       >
                         Back to editor
                       </Link>
                     </>
                   )}
 
-                  <div className="border-t border-[#d1d7dc] pt-5">
+                  <div className="border-t border-border pt-5">
                     <p className="text-sm font-bold text-[var(--foreground)]">
                       This course includes:
                     </p>
