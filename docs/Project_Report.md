@@ -182,7 +182,7 @@ Backfill script for legacy completions: `pnpm dlx tsx scripts/backfill-course-ce
 | `R2_*` | Media storage |
 | `RESEND_API_KEY` / `EMAIL_FROM` | Email |
 | `DEFAULT_DISPLAY_CURRENCY` / `FX_CACHE_TTL_SECONDS` / `EXCHANGERATE_API_KEY` | Multi-currency |
-| `HUGGINGFACE_API_KEY` | AI features (optional) |
+| `GROQ_API_KEY` | AI quiz / course chat (optional; Groq free tier) |
 
 Recommended host: **Vercel** (geo headers for currency). Package manager: **pnpm**.
 

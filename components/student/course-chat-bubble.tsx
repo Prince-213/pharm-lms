@@ -55,7 +55,11 @@ export function CourseChatBubble({
         reply?: string;
       } | null;
       if (!res.ok) {
-        setError(body?.error ?? "Assistant is unavailable right now.");
+        setError(
+          typeof body?.error === "string"
+            ? body.error
+            : "Assistant is unavailable right now.",
+        );
         return;
       }
       setTurns((prev) => [

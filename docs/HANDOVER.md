@@ -144,7 +144,8 @@ When switching portals (e.g. student → admin), the app signs you out automatic
 |----------|---------|
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google OAuth |
 | `AUTH_APPLE_ID` / `AUTH_APPLE_SECRET` | Apple Sign In |
-| `HUGGINGFACE_API_KEY` | AI quiz / course chat |
+| `GROQ_API_KEY` | AI quiz / course chat (free tier at console.groq.com) |
+| `GROQ_MODEL` | Optional; default `openai/gpt-oss-20b` |
 | `DEFAULT_DISPLAY_CURRENCY` | Fallback when geo unknown (`USD` / `NGN`) |
 | `EXCHANGERATE_API_KEY` | FX rates (else public API) |
 | `PG_POOL_MAX` | Prefer `5` on Amplify-like hosts |

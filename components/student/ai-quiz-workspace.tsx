@@ -75,7 +75,9 @@ export function AiQuizWorkspace({
       if (!res.ok) {
         setError(
           body && "error" in body
-            ? (body.error ?? "Could not generate quiz.")
+            ? typeof body.error === "string"
+              ? body.error
+              : "Could not generate quiz."
             : "Could not generate quiz.",
         );
         return;

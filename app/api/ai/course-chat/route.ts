@@ -2,12 +2,9 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { UserRole } from "@/generated/prisma/enums";
+import { AiConfigurationError } from "@/lib/ai/ai-errors";
 import { loadCourseAiContextForStudent } from "@/lib/ai/load-course-ai-context";
-import {
-  AiConfigurationError,
-  AiProviderError,
-} from "@/lib/ai/huggingface-errors";
-import { chatWithCourseContext } from "@/lib/ai/huggingface";
+import { chatWithCourseContext } from "@/lib/ai/llm";
 import { db } from "@/lib/db";
 import { studentMayAccessCourseContent } from "@/lib/payments/student-course-access";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
@@ -34,10 +31,16 @@ export async function POST(request: Request) {
   }
 
   const limit = await checkRateLimit(`ai:chat:${session.user.id}`, {
-    limit: 30,
+    limit: 10,
     windowMs: 60_000,
   });
   if (!limit.allowed) return rateLimitResponse(limit.resetAt);
+
+  const daily = await checkRateLimit(`ai:chat:day:${session.user.id}`, {
+    limit: 80,
+    windowMs: 24 * 60 * 60 * 1000,
+  });
+  if (!daily.allowed) return rateLimitResponse(daily.resetAt);
 
   const body = await request.json();
   const parsed = schema.safeParse(body);

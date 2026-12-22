@@ -499,7 +499,7 @@ export function LoginForm({
             />
             <Label
               htmlFor="signup-terms"
-              className="text-sm leading-relaxed font-normal text-muted-foreground"
+              className="block min-w-0 flex-1 text-sm leading-relaxed font-normal text-muted-foreground"
             >
               I agree to the{" "}
               <Link

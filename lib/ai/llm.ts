@@ -1,21 +1,20 @@
-import type { InferenceProvider } from "@huggingface/inference";
-import { InferenceClient } from "@huggingface/inference";
 import {
   AiConfigurationError,
   AiProviderError,
-} from "@/lib/ai/huggingface-errors";
+} from "@/lib/ai/ai-errors";
 
-const token = process.env.HUGGINGFACE_API_KEY;
-const provider = (process.env.HUGGINGFACE_INFERENCE_PROVIDER ??
-  "auto") as InferenceProvider;
-const model = process.env.HUGGINGFACE_QUIZ_MODEL ?? "Qwen/Qwen2.5-7B-Instruct";
+const apiKey = process.env.GROQ_API_KEY?.trim() || "";
+/** Free-tier default on Groq (OpenAI-compatible). Override with GROQ_MODEL. */
+const model = process.env.GROQ_MODEL?.trim() || "openai/gpt-oss-20b";
+const GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 function aiLog(action: string, data: unknown) {
   const timestamp = new Date().toISOString();
-  console.log(`[AI-LOG][${timestamp}] ${action}:`, JSON.stringify(data, null, 2));
+  console.log(
+    `[AI-LOG][${timestamp}] ${action}:`,
+    JSON.stringify(data, null, 2),
+  );
 }
-
-const client = token ? new InferenceClient(token) : null;
 
 type QuizQuestion = {
   question: string;
@@ -25,6 +24,11 @@ type QuizQuestion = {
 };
 
 type ChatTurn = { role: "user" | "assistant"; content: string };
+
+type ChatMessage = {
+  role: "system" | "user" | "assistant";
+  content: string;
+};
 
 const MAX_CONTEXT_CHARS = 12000;
 
@@ -92,28 +96,72 @@ function normalizeQuizQuestion(q: QuizQuestion): QuizQuestion {
   };
 }
 
-function assertAiClient() {
-  if (!token || !client) {
-    aiLog("AI_DISABLED", { reason: "HUGGINGFACE_API_KEY is missing" });
+function assertApiKey() {
+  if (!apiKey) {
+    aiLog("AI_DISABLED", { reason: "GROQ_API_KEY is missing" });
     throw new AiConfigurationError();
   }
-  return client;
 }
 
-function sanitizeProviderError(err: unknown): string {
-  if (err instanceof Error && err.message) {
-    const msg = err.message.slice(0, 200);
-    if (/unauthorized|invalid.*token|api key/i.test(msg)) {
-      return "AI service authentication failed. Check HUGGINGFACE_API_KEY.";
-    }
-    if (/rate limit|429/i.test(msg)) {
-      return "AI service is rate-limited. Please wait a moment and try again.";
-    }
-    if (/model.*not found|404|no inference provider/i.test(msg)) {
-      return "Configured AI model is unavailable. Contact support.";
-    }
+function sanitizeProviderError(status: number | null, body: string): string {
+  const msg = body.slice(0, 300);
+  if (status === 401 || /invalid.*api.?key|unauthorized|authentication/i.test(msg)) {
+    return "AI service authentication failed. Check GROQ_API_KEY.";
+  }
+  if (status === 429 || /rate limit|too many requests/i.test(msg)) {
+    return "AI service is rate-limited. Please wait a moment and try again.";
+  }
+  if (status === 402 || /quota|billing|payment/i.test(msg)) {
+    return "AI quota exceeded. Check your Groq free-tier limits or upgrade.";
+  }
+  if (status === 404 || /model.*not.*found|does not exist/i.test(msg)) {
+    return "Configured AI model is unavailable. Update GROQ_MODEL.";
   }
   return "AI service is temporarily unavailable. Please try again.";
+}
+
+async function groqChatCompletion(opts: {
+  messages: ChatMessage[];
+  temperature: number;
+  maxTokens: number;
+}): Promise<string> {
+  assertApiKey();
+
+  const res = await fetch(GROQ_CHAT_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: opts.messages,
+      temperature: opts.temperature,
+      max_tokens: opts.maxTokens,
+    }),
+  });
+
+  const rawBody = await res.text();
+  if (!res.ok) {
+    aiLog("GROQ_HTTP_ERROR", {
+      status: res.status,
+      body: rawBody.slice(0, 400),
+      model,
+    });
+    throw new AiProviderError(sanitizeProviderError(res.status, rawBody));
+  }
+
+  let parsed: {
+    choices?: Array<{ message?: { content?: string | null } }>;
+  };
+  try {
+    parsed = JSON.parse(rawBody) as typeof parsed;
+  } catch {
+    throw new AiProviderError("AI returned an invalid response.");
+  }
+
+  const content = parsed.choices?.[0]?.message?.content?.trim() ?? "";
+  return content;
 }
 
 export async function generateSectionQuiz(
@@ -126,7 +174,7 @@ export async function generateSectionQuiz(
     throw new AiProviderError("No course content available for quiz generation.");
   }
 
-  const inference = assertAiClient();
+  assertApiKey();
 
   const prompt = `
 [SYSTEM]
@@ -162,21 +210,19 @@ ${safeContext}
   aiLog("QUIZ_GEN_START", {
     questionCount: safeCount,
     contextLength: safeContext.length,
+    model,
   });
 
   let lastError: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await inference.chatCompletion({
-        provider,
-        model,
+      const raw = await groqChatCompletion({
         messages: [{ role: "user", content: prompt }],
         temperature: attempt === 0 ? 0.7 : 0.4,
-        max_tokens: 1800,
+        maxTokens: 1800,
       });
 
-      const raw = response.choices?.[0]?.message?.content ?? "[]";
-      const jsonStr = extractJsonArray(raw);
+      const jsonStr = extractJsonArray(raw || "[]");
       const parsed = JSON.parse(jsonStr) as unknown;
 
       if (!Array.isArray(parsed)) {
@@ -195,13 +241,20 @@ ${safeContext}
       lastError = new AiProviderError("AI returned too few valid questions.");
     } catch (err) {
       lastError = err;
-      aiLog("QUIZ_GEN_ATTEMPT_FAILED", { attempt, error: String(err) });
+      aiLog("QUIZ_GEN_ATTEMPT_FAILED", {
+        attempt,
+        error: err instanceof Error ? err.message : String(err),
+      });
     }
   }
 
   if (lastError instanceof AiConfigurationError) throw lastError;
   if (lastError instanceof AiProviderError) throw lastError;
-  throw new AiProviderError(sanitizeProviderError(lastError));
+  throw new AiProviderError(
+    lastError instanceof Error
+      ? lastError.message
+      : "AI service is temporarily unavailable. Please try again.",
+  );
 }
 
 export async function chatWithCourseContext(
@@ -224,15 +277,17 @@ export async function chatWithCourseContext(
     throw new AiProviderError("No course content available for this assistant.");
   }
 
-  const inference = assertAiClient();
-  aiLog("CHAT_START", { message: safeMessage, historyLength: safeHistory.length });
+  assertApiKey();
+  aiLog("CHAT_START", {
+    messageLength: safeMessage.length,
+    historyLength: safeHistory.length,
+    model,
+  });
 
   try {
-    const response = await inference.chatCompletion({
-      provider,
-      model,
+    const reply = await groqChatCompletion({
       temperature: 0.5,
-      max_tokens: 800,
+      maxTokens: 800,
       messages: [
         {
           role: "system",
@@ -243,12 +298,14 @@ export async function chatWithCourseContext(
           role: "system",
           content: `COURSE CONTEXT:\n---\n${safeContext}\n---`,
         },
-        ...safeHistory.map((t) => ({ role: t.role, content: t.content })),
+        ...safeHistory.map((t) => ({
+          role: t.role as "user" | "assistant",
+          content: t.content,
+        })),
         { role: "user", content: safeMessage },
       ],
     });
 
-    const reply = response.choices?.[0]?.message?.content?.trim();
     if (!reply) {
       throw new AiProviderError("AI returned an empty response.");
     }
@@ -256,11 +313,17 @@ export async function chatWithCourseContext(
     aiLog("CHAT_SUCCESS", { replyLength: reply.length });
     return reply;
   } catch (err) {
-    aiLog("CHAT_FAILURE", { error: String(err) });
+    aiLog("CHAT_FAILURE", {
+      error: err instanceof Error ? err.message : String(err),
+    });
     if (err instanceof AiConfigurationError || err instanceof AiProviderError) {
       throw err;
     }
-    throw new AiProviderError(sanitizeProviderError(err));
+    throw new AiProviderError(
+      err instanceof Error
+        ? err.message
+        : "AI service is temporarily unavailable. Please try again.",
+    );
   }
 }
 
