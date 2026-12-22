@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import type { PopularCourseCardView } from "@/components/landing/popular-course-card";
 import {
   BlogPostStatus,
@@ -7,6 +8,7 @@ import {
 } from "@/generated/prisma/enums";
 import { parseBlogTags } from "@/lib/blog/parse-tags";
 import type { LandingBlogPostView } from "@/lib/blog/types";
+import { LANDING_COURSES_TAG } from "@/lib/cache/revalidate-portals";
 import { catalogTotalSeconds } from "@/lib/course-duration";
 import {
   getStudentPricingContext,
@@ -64,29 +66,79 @@ function warnLandingDbFailure(scope: string, error: unknown) {
   console.warn(`[landing] ${scope} failed; rendering fallback:`, message);
 }
 
+/**
+ * Viewer-independent course data for the landing cards. Kept small (no lesson
+ * HTML) and free of signed media URLs and prices in the viewer's currency,
+ * which are resolved per request. Throws on DB failure so errors are not cached.
+ */
+async function queryLandingCourses(take: number) {
+  const courses = await db.course.findMany({
+    where: { status: CourseStatus.PUBLISHED },
+    orderBy: { enrollments: { _count: "desc" } },
+    take,
+    include: {
+      mentor: { select: { fullName: true, avatarUrl: true } },
+      _count: { select: { enrollments: true } },
+      reviews: { select: { rating: true } },
+      sections: {
+        select: {
+          lessons: {
+            select: { durationSec: true, content: true, videoUrl: true },
+          },
+        },
+      },
+    },
+  });
+
+  return courses.map((course) => {
+    const lessonCount = course.sections.reduce(
+      (n, s) => n + s.lessons.length,
+      0,
+    );
+    let totalSeconds = catalogTotalSeconds(course, course.sections);
+    if (totalSeconds <= 0 && lessonCount > 0) totalSeconds = 30 * 60;
+
+    const reviewCount = course.reviews.length;
+    const rating =
+      reviewCount > 0
+        ? course.reviews.reduce((s, r) => s + r.rating, 0) / reviewCount
+        : 0;
+
+    return {
+      id: course.id,
+      title: course.title,
+      category:
+        course.category?.trim() || course.primaryTopic?.trim() || "Pharmacy",
+      description:
+        course.subtitle?.trim() ||
+        stripHtml(course.description) ||
+        "Explore this published course on PharmEdge.",
+      thumbnailUrl: course.thumbnailUrl,
+      priceMinorUnits: course.priceMinorUnits,
+      mentorName: course.mentor.fullName,
+      mentorAvatarUrl: course.mentor.avatarUrl,
+      enrolled: course._count.enrollments,
+      rating,
+      reviewCount,
+      totalSeconds,
+    };
+  });
+}
+
+/** Cached so anonymous and bot traffic does not keep the Neon compute awake. */
+const cachedLandingCourses = unstable_cache(
+  queryLandingCourses,
+  ["landing-courses"],
+  { tags: [LANDING_COURSES_TAG], revalidate: 3600 },
+);
+
 export async function loadLandingPopularCoursePages(
   viewerUserId?: string,
   pageSize = 3,
   take = 9,
 ): Promise<PopularCourseCardView[][]> {
   try {
-    const courses = await db.course.findMany({
-      where: { status: CourseStatus.PUBLISHED },
-      orderBy: { enrollments: { _count: "desc" } },
-      take,
-      include: {
-        mentor: { select: { fullName: true, avatarUrl: true } },
-        _count: { select: { enrollments: true, reviews: true } },
-        reviews: { select: { rating: true } },
-        sections: {
-          select: {
-            lessons: {
-              select: { durationSec: true, content: true, videoUrl: true },
-            },
-          },
-        },
-      },
-    });
+    const courses = await cachedLandingCourses(take);
 
     if (!courses.length) return [[]];
 
@@ -104,46 +156,30 @@ export async function loadLandingPopularCoursePages(
     const cards = await Promise.all(
       courses.map(async (course) => {
         const pricedRow = priceById.get(course.id);
-        let totalSeconds = catalogTotalSeconds(course, course.sections);
-        const lessonCount = course.sections.reduce(
-          (n, s) => n + s.lessons.length,
-          0,
-        );
-        if (totalSeconds <= 0 && lessonCount > 0) totalSeconds = 30 * 60;
-
         const [thumb, mentorAvatar] = await Promise.all([
           resolveMediaUrl(course.thumbnailUrl),
-          resolveMediaUrl(course.mentor.avatarUrl),
+          resolveMediaUrl(course.mentorAvatarUrl),
         ]);
-
-        const reviewCount = course.reviews.length;
-        const rating =
-          reviewCount > 0
-            ? course.reviews.reduce((s, r) => s + r.rating, 0) / reviewCount
-            : 0;
 
         return {
           id: course.id,
           href: `/courses/${course.id}`,
           image: thumb ?? DEFAULT_COURSE_IMAGE,
           imageAlt: course.title,
-          category:
-            course.category?.trim() ||
-            course.primaryTopic?.trim() ||
-            "Pharmacy",
+          category: course.category,
           title: course.title,
-          description:
-            course.subtitle?.trim() ||
-            stripHtml(course.description) ||
-            "Explore this published course on PharmEdge.",
-          rating,
-          reviewCount,
+          description: course.description,
+          rating: course.rating,
+          reviewCount: course.reviewCount,
           instructor: {
-            name: course.mentor.fullName,
+            name: course.mentorName,
             avatar: mentorAvatar ?? DEFAULT_AVATAR,
-            enrolled: course._count.enrollments,
+            enrolled: course.enrolled,
           },
-          duration: formatTotalDuration(totalSeconds).replace(" total", ""),
+          duration: formatTotalDuration(course.totalSeconds).replace(
+            " total",
+            "",
+          ),
           priceLabel: formatMinorUnitsToCurrency(
             pricedRow?.priceMinorUnits ?? course.priceMinorUnits,
             pricedRow?.priceCurrency ?? displayCurrency,

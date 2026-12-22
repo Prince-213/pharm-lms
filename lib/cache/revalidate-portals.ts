@@ -1,4 +1,11 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+
+export const LANDING_COURSES_TAG = "landing-courses";
+
+/** Expire cached landing-page courses so the next visit reads fresh data. */
+export function revalidateLandingCourses() {
+  revalidateTag(LANDING_COURSES_TAG, { expire: 0 });
+}
 
 /** Invalidate student-facing catalog and learning surfaces. */
 export function revalidateStudentPortal(courseId?: string) {
@@ -68,6 +75,7 @@ export function revalidateCourseSurfaces(courseId: string) {
   revalidateStudentPortal(courseId);
   revalidateTutorPortal(courseId);
   revalidateAdminPortal(courseId);
+  revalidateLandingCourses();
   revalidatePath("/courses");
   revalidatePath(`/courses/${courseId}`);
 }

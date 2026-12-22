@@ -38,7 +38,7 @@ export default async function StudentMeetingsPage() {
 
   return (
     <div className="space-y-8 text-[var(--foreground)]">
-      <RouterRefreshInterval intervalMs={20000} />
+      <RouterRefreshInterval />
       {/* <StudentSecondaryNav /> */}
 
       <header className="space-y-2">

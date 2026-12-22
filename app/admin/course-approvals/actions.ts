@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { CourseStatus, UserRole } from "@/generated/prisma/enums";
+import { revalidateLandingCourses } from "@/lib/cache/revalidate-portals";
 import { deleteCourseGraph, DELETE_COURSE_TRANSACTION_OPTIONS } from "@/lib/courses/delete-course-graph";
 import { db } from "@/lib/db";
 import { sendEmail } from "@/lib/notifications/email-service";
@@ -68,6 +69,7 @@ export async function approveCourseAction(courseId: string) {
 
   void notifyTutorCourseApproved(course.mentor.id, courseId, course.title);
 
+  revalidateLandingCourses();
   revalidatePath("/admin/course-approvals");
   revalidatePath("/admin/dashboard");
   return { success: true as const };
@@ -157,6 +159,7 @@ export async function deleteCourseAction(courseId: string) {
   }, DELETE_COURSE_TRANSACTION_OPTIONS);
   if (!deleted) return { error: "Course not found" as const };
 
+  revalidateLandingCourses();
   revalidatePath("/admin/course-approvals");
   revalidatePath("/admin/dashboard");
   revalidatePath("/mentor/courses");

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { MentorProfileStatus, UserRole } from "@/generated/prisma/enums";
+import { revalidateLandingCourses } from "@/lib/cache/revalidate-portals";
 import { deleteCourseGraph } from "@/lib/courses/delete-course-graph";
 import { db } from "@/lib/db";
 import type { Prisma } from "@/generated/prisma/client";
@@ -93,6 +94,7 @@ export async function setUserActiveAction(
 }
 
 function revalidateAfterUserDelete() {
+  revalidateLandingCourses();
   revalidatePath("/admin/students");
   revalidatePath("/admin/tutors");
   revalidatePath("/admin/mentors");

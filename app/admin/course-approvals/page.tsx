@@ -39,7 +39,7 @@ export default async function AdminCourseApprovalsPage() {
 
   return (
     <>
-      <RouterRefreshInterval intervalMs={20000} />
+      <RouterRefreshInterval />
       <AdminPageHeader
         title="Courses"
         description="Review tutor submissions, publish approved content to the catalog, or return work with clear feedback. Typical LMS flow: draft → submitted → published (or rejected for revision)."

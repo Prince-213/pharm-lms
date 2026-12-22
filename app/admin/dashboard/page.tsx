@@ -258,7 +258,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <>
-      <RouterRefreshInterval intervalMs={20000} />
+      <RouterRefreshInterval />
       <AdminPageHeader
         title="Overview"
         description="Operational snapshot of the pharmacy LMS: catalog pipeline, people, learning activity, and the latest catalog decisions."
