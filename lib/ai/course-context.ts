@@ -116,7 +116,10 @@ function chunkCost(chunk: CourseChunk) {
   return chunk.text.length + chunk.source.length + 6;
 }
 
-function shuffled<T>(items: T[], random: () => number): T[] {
+export function shuffled<T>(
+  items: T[],
+  random: () => number = Math.random,
+): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

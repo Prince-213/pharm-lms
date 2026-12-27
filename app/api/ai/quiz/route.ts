@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { UserRole } from "@/generated/prisma/enums";
 import { aiErrorResponse } from "@/lib/ai/ai-error-response";
 import { acquireStudentSlot } from "@/lib/ai/ai-limits";
+import { shuffled } from "@/lib/ai/course-context";
 import { generateQuiz, type QuizQuestion } from "@/lib/ai/llm";
 import { loadCourseChunks } from "@/lib/ai/load-course-ai-context";
 import { findReusableQuestions } from "@/lib/ai/reuse-quiz";
@@ -141,7 +142,8 @@ export async function POST(request: Request) {
         questions: {
           create: questions.map((question) => ({
             question: question.question,
-            options: question.options,
+            // Models tend to list the correct answer first.
+            options: shuffled(question.options),
             correctAnswer: question.answer,
             explanation: question.explanation,
           })),

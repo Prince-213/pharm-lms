@@ -4,6 +4,7 @@ import {
   buildCourseChunks,
   findRelevantText,
   sampleCourseText,
+  shuffled,
 } from "@/lib/ai/course-context";
 
 const filler =
@@ -53,6 +54,16 @@ describe("course text selection", () => {
     const text = sampleCourseText(chunks, 16_000);
     for (let i = 0; i < 12; i++) assert.ok(text.includes(`Background ${i}]`));
     assert.match(text, /Anticoagulants/);
+  });
+
+  it("shuffles so the first option is not always the right one", () => {
+    const options = ["right", "b", "c", "d"];
+    const positions = Array.from({ length: 200 }, () =>
+      shuffled(options).indexOf("right"),
+    );
+    assert.equal(new Set(positions).size, 4);
+    assert.deepEqual([...shuffled(options)].sort(), [...options].sort());
+    assert.equal(options[0], "right");
   });
 
   it("keeps the section on each passage and handles empty courses", () => {
