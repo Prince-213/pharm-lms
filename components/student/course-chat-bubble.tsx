@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Bot, Loader2, MessageCircle, Send, X } from "lucide-react";
+import { useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,8 +36,14 @@ export function CourseChatBubble({
     if (!message || sending || disabled) return;
     setInput("");
     setError(null);
-    const nextTurns = [...turns, { role: "user", content: message } as Turn];
-    setTurns(nextTurns);
+    const history = turns.slice(-8);
+    setTurns([...turns, { role: "user", content: message }]);
+    // Put the question back in the box so it can be sent again.
+    const fail = (text: string) => {
+      setTurns(turns);
+      setInput(message);
+      setError(text);
+    };
     setSending(true);
 
     try {
@@ -47,7 +53,7 @@ export function CourseChatBubble({
         body: JSON.stringify({
           courseId,
           message,
-          history: nextTurns.slice(-8),
+          history,
         }),
       });
       const body = (await res.json().catch(() => null)) as {
@@ -55,7 +61,7 @@ export function CourseChatBubble({
         reply?: string;
       } | null;
       if (!res.ok) {
-        setError(
+        fail(
           typeof body?.error === "string"
             ? body.error
             : "Assistant is unavailable right now.",
@@ -69,6 +75,8 @@ export function CourseChatBubble({
           content: body?.reply ?? "I could not generate a reply just now.",
         },
       ]);
+    } catch {
+      fail("Could not reach the assistant. Check your connection.");
     } finally {
       setSending(false);
     }
@@ -122,7 +130,7 @@ export function CourseChatBubble({
                   className={
                     t.role === "user"
                       ? "ml-auto max-w-[88%] rounded-lg bg-primary px-3 py-2 text-xs text-primary-foreground"
-                      : "max-w-[88%] rounded-lg border border-[#d1d7dc] bg-background px-3 py-2 text-xs"
+                      : "max-w-[88%] whitespace-pre-wrap rounded-lg border border-[#d1d7dc] bg-background px-3 py-2 text-xs"
                   }
                 >
                   {t.content}
@@ -141,6 +149,7 @@ export function CourseChatBubble({
             <div className="flex items-center gap-2">
               <Input
                 value={input}
+                maxLength={1200}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") void send();

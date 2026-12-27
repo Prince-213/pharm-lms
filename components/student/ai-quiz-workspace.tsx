@@ -7,8 +7,6 @@ type AttemptQuestion = {
   id: string;
   question: string;
   options: string[] | null;
-  correctAnswer: string;
-  explanation: string | null;
 };
 
 type AttemptPayload = {
@@ -85,6 +83,8 @@ export function AiQuizWorkspace({
       const created = body as AttemptPayload;
       setAttempt(created);
       setAnswers(Array(created.questions.length).fill(""));
+    } catch {
+      setError("Could not generate quiz. Check your connection.");
     } finally {
       setGenerating(false);
     }
@@ -113,6 +113,8 @@ export function AiQuizWorkspace({
         score: body?.score ?? 0,
         reviews: body?.reviews ?? [],
       });
+    } catch {
+      setError("Could not grade quiz. Check your connection.");
     } finally {
       setGrading(false);
     }

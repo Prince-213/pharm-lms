@@ -103,7 +103,7 @@ GitHub Actions runs lint, Prisma validate, unit tests, and `next build` on push/
 ## Security notes
 
 - Deactivated users (`isActive: false`) cannot sign in; existing JWTs are cleared on refresh.
-- AI routes are rate-limited per user (in-memory; per instance).
+- AI routes are limited per student and per AI model (`lib/ai/ai-limits.ts`). Set the Upstash variables so the limits are shared across instances and survive restarts.
 - OAuth providers use `allowDangerousEmailAccountLinking` for account recovery — review before production if you need stricter linking.
 
 ## License

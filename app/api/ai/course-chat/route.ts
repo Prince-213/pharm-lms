@@ -2,22 +2,23 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { UserRole } from "@/generated/prisma/enums";
-import { AiConfigurationError } from "@/lib/ai/ai-errors";
-import { loadCourseAiContextForStudent } from "@/lib/ai/load-course-ai-context";
-import { chatWithCourseContext } from "@/lib/ai/llm";
+import { aiErrorResponse } from "@/lib/ai/ai-error-response";
+import { acquireStudentSlot } from "@/lib/ai/ai-limits";
+import { chatWithCourse } from "@/lib/ai/llm";
+import { loadCourseChunks } from "@/lib/ai/load-course-ai-context";
 import { db } from "@/lib/db";
 import { studentMayAccessCourseContent } from "@/lib/payments/student-course-access";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { toUserFacingError } from "@/lib/user-facing-error";
 
 const schema = z.object({
   courseId: z.string().cuid(),
-  message: z.string().min(1).max(1200),
+  message: z.string().trim().min(1).max(1200),
   history: z
     .array(
       z.object({
         role: z.enum(["user", "assistant"]),
-        content: z.string().max(1200),
+        // Our own replies come back here and can be long; the prompt trims them.
+        content: z.string().max(12_000),
       }),
     )
     .max(12)
@@ -30,23 +31,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const limit = await checkRateLimit(`ai:chat:${session.user.id}`, {
-    limit: 10,
+  const limit = await checkRateLimit(`ai:chat:req:${session.user.id}`, {
+    limit: 30,
     windowMs: 60_000,
   });
   if (!limit.allowed) return rateLimitResponse(limit.resetAt);
 
-  const daily = await checkRateLimit(`ai:chat:day:${session.user.id}`, {
-    limit: 80,
-    windowMs: 24 * 60 * 60 * 1000,
-  });
-  if (!daily.allowed) return rateLimitResponse(daily.resetAt);
-
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.flatten() },
+      { error: "Please enter a question of up to 1,200 characters." },
       { status: 400 },
     );
   }
@@ -71,27 +66,27 @@ export async function POST(request: Request) {
     );
   }
 
-  const context = await loadCourseAiContextForStudent(courseId);
-  if (!context.trim()) {
-    return NextResponse.json(
-      { error: "This course has no lesson content for the assistant yet." },
-      { status: 400 },
-    );
-  }
+  const slot = await acquireStudentSlot("chat", session.user.id);
+  if (!slot.ok) return rateLimitResponse(slot.resetAt, slot.message);
 
   try {
-    const reply = await chatWithCourseContext(context, message, history);
+    const chunks = await loadCourseChunks(courseId);
+    if (!chunks.length) {
+      await slot.refund();
+      return NextResponse.json(
+        { error: "This course has no lesson content for the assistant yet." },
+        { status: 400 },
+      );
+    }
+    const reply = await chatWithCourse(chunks, message, history);
     return NextResponse.json({ reply }, { status: 200 });
   } catch (err) {
-    const status = err instanceof AiConfigurationError ? 503 : 502;
-    return NextResponse.json(
-      {
-        error: toUserFacingError(
-          err,
-          "Could not reach the course assistant. Try again shortly.",
-        ),
-      },
-      { status },
+    await slot.refund();
+    return aiErrorResponse(
+      err,
+      "Could not reach the course assistant. Try again shortly.",
     );
+  } finally {
+    await slot.release();
   }
 }

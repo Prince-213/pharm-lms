@@ -32,11 +32,11 @@ export async function POST(request: Request) {
   });
   if (!limit.allowed) return rateLimitResponse(limit.resetAt);
 
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.flatten() },
+      { error: "Invalid quiz answers." },
       { status: 400 },
     );
   }

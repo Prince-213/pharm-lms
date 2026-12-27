@@ -138,7 +138,8 @@ pnpm db:r2-cors
 If a browser PUT still fails, the client **falls back to the app proxy** (works for
 self-hosted Node; Vercel still has a ~4.5MB proxy body limit).
 
-Optional: `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET`, `GROQ_API_KEY` / `GROQ_MODEL`, etc.
+Optional: `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET`, `GROQ_API_KEY`, `GEMINI_API_KEY`,
+`ANTHROPIC_API_KEY` (AI quiz and course chat need at least Groq), etc.
 
 After the first successful deploy, Amplify shows a default URL like:
 

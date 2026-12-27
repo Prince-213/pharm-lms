@@ -144,8 +144,10 @@ When switching portals (e.g. student → admin), the app signs you out automatic
 |----------|---------|
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | Google OAuth |
 | `AUTH_APPLE_ID` / `AUTH_APPLE_SECRET` | Apple Sign In |
-| `GROQ_API_KEY` | AI quiz / course chat (free tier at console.groq.com) |
-| `GROQ_MODEL` | Optional; default `openai/gpt-oss-20b` |
+| `GROQ_API_KEY` | AI quiz + course chat (free tier at console.groq.com) |
+| `GEMINI_API_KEY` | AI quiz only, never student chat (free tier at aistudio.google.com/apikey) |
+| `ANTHROPIC_API_KEY` | Optional, paid. Makes Claude Haiku 5.5 the first choice for both |
+| `AI_QUIZ_MODELS` / `AI_CHAT_MODELS` | Optional model order; see `.env.example`. Replaces `GROQ_MODEL` |
 | `DEFAULT_DISPLAY_CURRENCY` | Fallback when geo unknown (`USD` / `NGN`) |
 | `EXCHANGERATE_API_KEY` | FX rates (else public API) |
 | `PG_POOL_MAX` | Prefer `5` on Amplify-like hosts |
@@ -285,7 +287,7 @@ Approvals, CRM, mentor applications, transactions, withdrawals, settings, coupon
 - Newsletter subscribe button: **not wired** (TODO in UI)
 - Legal privacy/terms: **placeholder copy**
 - Contact-admin SSO: deferred (“later phase”)
-- Rate limiting: **in-memory per instance** (not shared across multiple servers)
+- Rate limiting: shared through Upstash Redis when configured, otherwise **in-memory per instance**. AI limits are in `lib/ai/ai-limits.ts`
 
 ---
 

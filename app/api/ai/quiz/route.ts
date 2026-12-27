@@ -2,13 +2,14 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { UserRole } from "@/generated/prisma/enums";
-import { AiConfigurationError, AiProviderError } from "@/lib/ai/ai-errors";
-import { loadCourseAiContextForStudent } from "@/lib/ai/load-course-ai-context";
-import { generateSectionQuiz } from "@/lib/ai/llm";
+import { aiErrorResponse } from "@/lib/ai/ai-error-response";
+import { acquireStudentSlot } from "@/lib/ai/ai-limits";
+import { generateQuiz, type QuizQuestion } from "@/lib/ai/llm";
+import { loadCourseChunks } from "@/lib/ai/load-course-ai-context";
+import { findReusableQuestions } from "@/lib/ai/reuse-quiz";
 import { db } from "@/lib/db";
 import { studentMayAccessCourseContent } from "@/lib/payments/student-course-access";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { toUserFacingError } from "@/lib/user-facing-error";
 
 const schema = z.object({
   courseId: z.string().cuid(),
@@ -23,23 +24,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const limit = await checkRateLimit(`ai:quiz:${session.user.id}`, {
-    limit: 5,
+  const limit = await checkRateLimit(`ai:quiz:req:${session.user.id}`, {
+    limit: 20,
     windowMs: 60_000,
   });
   if (!limit.allowed) return rateLimitResponse(limit.resetAt);
 
-  const daily = await checkRateLimit(`ai:quiz:day:${session.user.id}`, {
-    limit: 40,
-    windowMs: 24 * 60 * 60 * 1000,
-  });
-  if (!daily.allowed) return rateLimitResponse(daily.resetAt);
-
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.flatten() },
+      { error: "Invalid quiz request." },
       { status: 400 },
     );
   }
@@ -102,27 +97,32 @@ export async function POST(request: Request) {
     }
   }
 
-  const sectionContext = await loadCourseAiContextForStudent(
-    parsed.data.courseId,
-    sectionIds,
-  );
-  if (!sectionContext.trim()) {
-    return NextResponse.json(
-      { error: "No lesson content found for quiz generation." },
-      { status: 400 },
-    );
-  }
+  const slot = await acquireStudentSlot("quiz", session.user.id);
+  if (!slot.ok) return rateLimitResponse(slot.resetAt, slot.message);
 
   try {
-    const questions = await generateSectionQuiz(
-      sectionContext,
-      parsed.data.questionCount,
-    );
-    if (!questions.length) {
+    const chunks = await loadCourseChunks(parsed.data.courseId, sectionIds);
+    if (!chunks.length) {
+      await slot.refund();
       return NextResponse.json(
-        { error: "Could not generate quiz questions from this content yet." },
-        { status: 503 },
+        { error: "No lesson content found for quiz generation." },
+        { status: 400 },
       );
+    }
+
+    let questions: QuizQuestion[];
+    let reused = false;
+    try {
+      questions = await generateQuiz(chunks, parsed.data.questionCount);
+    } catch (err) {
+      questions = await findReusableQuestions({
+        courseId: parsed.data.courseId,
+        studentId: session.user.id,
+        sectionIds,
+        count: parsed.data.questionCount,
+      });
+      if (!questions.length) throw err;
+      reused = true;
     }
 
     const attempt = await db.aIQuizAttempt.create({
@@ -136,7 +136,7 @@ export async function POST(request: Request) {
         promptSource: {
           source: parsed.data.source,
           sectionIds: sectionIds ?? "all",
-          contextCharCount: sectionContext.length,
+          reused,
         },
         questions: {
           create: questions.map((question) => ({
@@ -147,25 +147,23 @@ export async function POST(request: Request) {
           })),
         },
       },
-      include: { questions: true },
+      // Answers stay on the server until the quiz is graded.
+      select: {
+        id: true,
+        questions: { select: { id: true, question: true, options: true } },
+      },
     });
 
+    // Same order as the grading route, which matches answers by position.
+    attempt.questions.sort((a, b) => a.id.localeCompare(b.id));
     return NextResponse.json(attempt, { status: 201 });
   } catch (err) {
-    const status =
-      err instanceof AiConfigurationError
-        ? 503
-        : err instanceof AiProviderError
-          ? 502
-          : 503;
-    return NextResponse.json(
-      {
-        error: toUserFacingError(
-          err,
-          "Quiz generation is temporarily unavailable. Please try again.",
-        ),
-      },
-      { status },
+    await slot.refund();
+    return aiErrorResponse(
+      err,
+      "Quiz generation is temporarily unavailable. Please try again.",
     );
+  } finally {
+    await slot.release();
   }
 }
