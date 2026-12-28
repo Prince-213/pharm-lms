@@ -3,6 +3,7 @@
 import { Award, CheckCircle2, PartyPopper, Trophy, X } from "lucide-react";
 import Link from "next/link";
 import { useState, useTransition, type CSSProperties } from "react";
+import { toast } from "sonner";
 import { completeCourseAction } from "@/app/student/course/[courseId]/actions";
 import { ArticleHtml } from "@/components/ui/article-html";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,8 @@ export function CourseCompletionCta({
             colors: ["#000080", "#00BFFF", "#00799C"],
           });
         });
+      } else {
+        toast.error(res.message);
       }
     });
   };

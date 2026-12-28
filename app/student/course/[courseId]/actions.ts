@@ -7,6 +7,8 @@ import { evaluateStudentBadges } from "@/lib/badges/evaluate-student-badges";
 import { issueCertificateForEnrollment } from "@/lib/certificates/issue-certificate";
 import { db } from "@/lib/db";
 import { studentMayAccessCourseContent } from "@/lib/payments/student-course-access";
+import { getEnrollmentProgressForStudent } from "@/lib/student-course-progress";
+import { areAllLessonsCompleted } from "@/lib/student/course-completion";
 
 export type ProgressResult = { ok: true } | { ok: false; message: string };
 
@@ -95,6 +97,16 @@ export async function completeCourseAction(
 
   if (!(await studentMayAccessCourseContent(session.user.id, courseId))) {
     return { ok: false, message: "Complete payment to complete this course." };
+  }
+
+  const progress = (
+    await getEnrollmentProgressForStudent(session.user.id, [courseId])
+  ).get(courseId);
+  if (!areAllLessonsCompleted(progress?.completed ?? 0, progress?.total ?? 0)) {
+    return {
+      ok: false,
+      message: "Finish every lesson before completing this course.",
+    };
   }
 
   if (enrollment.status === EnrollmentStatus.COMPLETED) {

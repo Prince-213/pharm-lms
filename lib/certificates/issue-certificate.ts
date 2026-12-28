@@ -1,8 +1,13 @@
 import { EnrollmentStatus } from "@/generated/prisma/enums";
 import { db } from "@/lib/db";
+import { getEnrollmentProgressForStudent } from "@/lib/student-course-progress";
+import { areAllLessonsCompleted } from "@/lib/student/course-completion";
 import { buildCertificateNumber } from "./certificate-number";
 
-/** Idempotent: returns existing or newly issued certificate for a completed enrollment. */
+/**
+ * Idempotent: returns the existing certificate, or issues one when the
+ * enrollment is completed and every current lesson is done.
+ */
 export async function issueCertificateForEnrollment(
   enrollmentId: string,
 ): Promise<{ certificateNumber: string } | null> {
@@ -10,6 +15,8 @@ export async function issueCertificateForEnrollment(
     where: { id: enrollmentId },
     select: {
       id: true,
+      courseId: true,
+      studentId: true,
       status: true,
       completedAt: true,
       certificate: { select: { certificateNumber: true } },
@@ -26,6 +33,15 @@ export async function issueCertificateForEnrollment(
 
   if (enrollment.certificate) {
     return { certificateNumber: enrollment.certificate.certificateNumber };
+  }
+
+  const progress = (
+    await getEnrollmentProgressForStudent(enrollment.studentId, [
+      enrollment.courseId,
+    ])
+  ).get(enrollment.courseId);
+  if (!areAllLessonsCompleted(progress?.completed ?? 0, progress?.total ?? 0)) {
+    return null;
   }
 
   const issuedAt = enrollment.completedAt;

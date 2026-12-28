@@ -32,6 +32,7 @@ import { resolveMediaUrl } from "@/lib/media-url";
 import { roleHomePath } from "@/lib/rbac";
 import { ProgressProvider } from "@/lib/student/progress-context";
 import { studentHasPaidCourseAccess } from "@/lib/payments/student-course-access";
+import { areAllLessonsCompleted } from "@/lib/student/course-completion";
 import { buildCoursePlayerHref } from "@/lib/student/course-player-href";
 
 const COURSE_PLAYER_TABS = [
@@ -293,6 +294,10 @@ export default async function StudentCourseLearningPage({
   const totalLessons = flat.length;
   const progressPct =
     totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const allLessonsCompleted = areAllLessonsCompleted(
+    completedCount,
+    totalLessons,
+  );
 
   const enrollmentAllowsReview =
     enrollment.status === EnrollmentStatus.ACTIVE ||
@@ -622,11 +627,13 @@ export default async function StudentCourseLearningPage({
           completionCta={
             <CourseCompletionCta
               courseId={courseId}
-              canComplete={
-                progressPct >= 100 ||
-                (totalLessons === 0 && course.sections.length > 0)
+              canComplete={allLessonsCompleted}
+              // Lessons can be added after a student completes the course, so
+              // the stored status alone does not mean it is finished now.
+              alreadyCompleted={
+                allLessonsCompleted &&
+                enrollment.status === EnrollmentStatus.COMPLETED
               }
-              alreadyCompleted={enrollment.status === EnrollmentStatus.COMPLETED}
               congratulatoryTitle={course.congratulatoryTitle}
               congratulatoryContentType={course.congratulatoryContentType}
               congratulatoryArticle={course.congratulatoryArticle}
