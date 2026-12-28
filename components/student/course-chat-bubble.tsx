@@ -1,15 +1,56 @@
 "use client";
 
 import { Bot, Loader2, MessageCircle, Send, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { TypeAnimation } from "react-type-animation";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
-type Turn = { role: "user" | "assistant"; content: string };
+type Turn = {
+  role: "user" | "assistant";
+  content: string;
+  /** Still being typed out on screen. */
+  typing?: boolean;
+};
+
+const TYPING_DELAY_MS = 16;
+/** Longer replies type several characters per step, so none takes too long. */
+const MAX_TYPING_STEPS = 250;
+
+function splitForTyping(text: string): string[] {
+  const chars = Array.from(text);
+  const size = Math.max(1, Math.ceil(chars.length / MAX_TYPING_STEPS));
+  const parts: string[] = [];
+  for (let i = 0; i < chars.length; i += size) {
+    parts.push(chars.slice(i, i + size).join(""));
+  }
+  return parts;
+}
+
+function stopTyping(turns: Turn[]): Turn[] {
+  return turns.map(({ role, content }) => ({ role, content }));
+}
+
+function TypedReply({ text, onDone }: { text: string; onDone: () => void }) {
+  return (
+    <>
+      {/* Screen readers get the whole reply once, not letter by letter. */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        <TypeAnimation
+          sequence={[text, onDone]}
+          splitter={splitForTyping}
+          speed={{ type: "keyStrokeDelayInMs", value: TYPING_DELAY_MS }}
+          wrapper="span"
+          cursor
+        />
+      </span>
+    </>
+  );
+}
 
 export function CourseChatBubble({
   courseId,
@@ -27,20 +68,44 @@ export function CourseChatBubble({
       role: "assistant",
       content: disabled
         ? "This course has no lesson content for the assistant yet."
-        : "Hi! I can help you study using the full enrolled course content. Ask about concepts, workflows, or exam-style questions.",
+        : "Hi, I'm your course assistant! I can explain a concept, recap what you've completed or quiz you on a topic. What would you like to work on?",
     },
   ]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const followRef = useRef(true);
+
+  // Follow the reply as it types, unless the student has scrolled up to read.
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    const content = contentRef.current;
+    if (!open || !scroller || !content) return;
+    followRef.current = true;
+    const observer = new ResizeObserver(() => {
+      if (followRef.current) scroller.scrollTop = scroller.scrollHeight;
+    });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [open]);
+
+  function toggle() {
+    // Otherwise a half-typed reply would start again on reopening.
+    setTurns(stopTyping);
+    setOpen((v) => !v);
+  }
 
   async function send() {
     const message = input.trim();
     if (!message || sending || disabled) return;
     setInput("");
     setError(null);
-    const history = turns.slice(-8);
-    setTurns([...turns, { role: "user", content: message }]);
+    const previous = stopTyping(turns);
+    const history = previous.slice(-8);
+    followRef.current = true;
+    setTurns([...previous, { role: "user", content: message }]);
     // Put the question back in the box so it can be sent again.
     const fail = (text: string) => {
-      setTurns(turns);
+      setTurns(previous);
       setInput(message);
       setError(text);
     };
@@ -73,6 +138,8 @@ export function CourseChatBubble({
         {
           role: "assistant",
           content: body?.reply ?? "I could not generate a reply just now.",
+          typing: !window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches,
         },
       ]);
     } catch {
@@ -87,13 +154,13 @@ export function CourseChatBubble({
       <Button
         type="button"
         size={open ? "icon" : "default"}
-        onClick={() => setOpen((v) => !v)}
+        onClick={toggle}
         className={cn(
           "fixed z-[85] bg-primary text-primary-foreground shadow-lg hover:bg-[var(--primary-strong)]",
           "bottom-36 right-4 md:bottom-32 lg:bottom-24 lg:right-6",
           !open && "gap-1.5 rounded-full px-3 sm:px-4",
         )}
-        aria-label="Open course assistant"
+        aria-label={open ? "Close course assistant" : "Open course assistant"}
       >
         {open ? (
           <X className="h-5 w-5 shrink-0" />
@@ -108,11 +175,12 @@ export function CourseChatBubble({
       {open ? (
         <Card
           className={cn(
-            "fixed z-[85] w-[min(92vw,380px)] overflow-hidden border-[#d1d7dc] py-0 shadow-lg",
+            "fixed z-[85] flex w-[min(92vw,380px)] flex-col gap-0 overflow-hidden border-[#d1d7dc] py-0 shadow-lg",
+            "max-h-[min(36rem,calc(100dvh-14rem))]",
             "bottom-52 right-4 md:bottom-48 lg:bottom-40 lg:right-6",
           )}
         >
-          <CardHeader className="border-b border-[#d1d7dc] bg-[#f7f9fa] px-4 py-3">
+          <CardHeader className="shrink-0 border-b border-[#d1d7dc] bg-[#f7f9fa] px-4 py-3">
             <CardTitle className="flex items-center gap-2 text-sm font-semibold">
               <Bot className="h-4 w-4 text-primary" />
               Course assistant
@@ -122,8 +190,18 @@ export function CourseChatBubble({
             </p>
           </CardHeader>
 
-          <ScrollArea className="max-h-[52vh] px-3 py-3">
-            <div className="space-y-2">
+          <div
+            ref={scrollRef}
+            role="log"
+            aria-label="Conversation"
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              followRef.current =
+                el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+            }}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3"
+          >
+            <div ref={contentRef} className="space-y-2">
               {turns.map((t, i) => (
                 <div
                   key={`${t.role}-${i}`}
@@ -133,7 +211,14 @@ export function CourseChatBubble({
                       : "max-w-[88%] whitespace-pre-wrap rounded-lg border border-[#d1d7dc] bg-background px-3 py-2 text-xs"
                   }
                 >
-                  {t.content}
+                  {t.typing ? (
+                    <TypedReply
+                      text={t.content}
+                      onDone={() => setTurns(stopTyping)}
+                    />
+                  ) : (
+                    t.content
+                  )}
                 </div>
               ))}
               {sending ? (
@@ -143,9 +228,9 @@ export function CourseChatBubble({
                 </div>
               ) : null}
             </div>
-          </ScrollArea>
+          </div>
 
-          <CardContent className="border-t border-[#d1d7dc] p-3">
+          <CardContent className="relative z-10 shrink-0 border-t border-[#d1d7dc] bg-card p-3">
             <div className="flex items-center gap-2">
               <Input
                 value={input}

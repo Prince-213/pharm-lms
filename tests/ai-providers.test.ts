@@ -198,6 +198,24 @@ describe("AI provider chain", () => {
     assert.equal(calls.length, allowed);
   });
 
+  it("tells the assistant what the student has really completed", async () => {
+    process.env.GROQ_API_KEY = "q";
+    mockFetch(() => reply("ok"));
+    await chatWithCourse(
+      chunks,
+      "Summarise what I've completed",
+      [],
+      [
+        { sectionId: "s1", title: "Kinetics", completed: true },
+        { sectionId: "s1", title: "Dosing", completed: false },
+      ],
+    );
+    const prompt = JSON.stringify(calls[0].body);
+    assert.match(prompt, /Completed 1 of 2 lessons/);
+    assert.match(prompt, /Next unfinished lesson: Dosing/);
+    assert.match(prompt, /The liver metabolises drugs/);
+  });
+
   it("opens the conversation with the student and sends the question once", async () => {
     process.env.GROQ_API_KEY = "q";
     mockFetch(() => reply("ok"));

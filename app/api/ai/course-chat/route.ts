@@ -70,7 +70,26 @@ export async function POST(request: Request) {
   if (!slot.ok) return rateLimitResponse(slot.resetAt, slot.message);
 
   try {
-    const chunks = await loadCourseChunks(courseId);
+    const [chunks, sections] = await Promise.all([
+      loadCourseChunks(courseId),
+      db.courseSection.findMany({
+        where: { courseId },
+        orderBy: { position: "asc" },
+        select: {
+          id: true,
+          lessons: {
+            orderBy: { position: "asc" },
+            select: {
+              title: true,
+              progresses: {
+                where: { studentId: session.user.id, completed: true },
+                select: { id: true },
+              },
+            },
+          },
+        },
+      }),
+    ]);
     if (!chunks.length) {
       await slot.refund();
       return NextResponse.json(
@@ -78,7 +97,14 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const reply = await chatWithCourse(chunks, message, history);
+    const lessons = sections.flatMap((section) =>
+      section.lessons.map((lesson) => ({
+        sectionId: section.id,
+        title: lesson.title,
+        completed: lesson.progresses.length > 0,
+      })),
+    );
+    const reply = await chatWithCourse(chunks, message, history, lessons);
     return NextResponse.json({ reply }, { status: 200 });
   } catch (err) {
     await slot.refund();
